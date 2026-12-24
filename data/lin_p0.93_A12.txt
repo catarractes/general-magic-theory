@@ -1,0 +1,9 @@
+t0 E/E0 1.000 shape x/z 0.963 y/z 0.963 |b| 11.87 phi_min -0.880 m2min 0.81 pol 0.00 0.00 1.00
+t16 E/E0 nan shape x/z nan y/z nan |b| 0.00 phi_min 0.000 m2min 9.00 pol nan nan nan
+t32 E/E0 nan shape x/z nan y/z nan |b| 0.00 phi_min 0.000 m2min 9.00 pol nan nan nan
+t49 E/E0 nan shape x/z nan y/z nan |b| 0.00 phi_min 0.000 m2min 9.00 pol nan nan nan
+t65 E/E0 nan shape x/z nan y/z nan |b| 0.00 phi_min 0.000 m2min 9.00 pol nan nan nan
+t81 E/E0 nan shape x/z nan y/z nan |b| 0.00 phi_min 0.000 m2min 9.00 pol nan nan nan
+t97 E/E0 nan shape x/z nan y/z nan |b| 0.00 phi_min 0.000 m2min 9.00 pol nan nan nan
+t113 E/E0 nan shape x/z nan y/z nan |b| 0.00 phi_min 0.000 m2min 9.00 pol nan nan nan
+t130 E/E0 nan shape x/z nan y/z nan |b| 0.00 phi_min 0.000 m2min 9.00 pol nan nan nan

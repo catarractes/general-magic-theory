@@ -1,0 +1,410 @@
+% Compile with pdfLaTeX or XeLaTeX
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{float,graphicx,booktabs,tabularx,array,caption,enumitem}
+\usepackage[hidelinks,pdfauthor={Stefanus Benedictus Catarractes},pdftitle={General Magic Theory}]{hyperref}
+\graphicspath{{../figures/en/}{figures/en/}}
+\linespread{1.06}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\eV}{\,\mathrm{eV}}
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\Eb}{E_{\mathrm b}}
+\newcommand{\ws}{w_{\mathrm s}}
+\newcommand{\mA}{m_{\mathrm A}}
+\newcommand{\mS}{m_{\mathrm S}}
+\newcommand{\meff}{m_{\mathrm{A,eff}}}
+
+\title{\textbf{General Magic Theory}\\[6pt]
+\large Magic as a Rank-Two Tensor Field that Modulates the Bonds of Matter,\\ and Its Consequences for Civilization}
+\author{Stefanus Benedictus Catarractes}
+\date{24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We treat the common depictions of magic in fantasy fiction as observational input, construct a minimal effective field theory that reproduces them, and infer the civilization that would follow. We call this framework General Magic Theory. It is a thought experiment about fictional laws of nature, not a claim that magic exists. Magic is modelled as a massive real rank-two tensor field $M_{\mu\nu}$ whose symmetric part modulates the depth of interatomic and intermolecular bonds and whose antisymmetric part couples to electron spin. From these assumptions we show that (i) a uniformly strengthened material is equivalent to the original material with its energy scale multiplied by $k$ and its temperature divided by $k$, so that strengthened steel suffers low-temperature embrittlement; (ii) ordinary matter can source only bond-weakening fields; and (iii) the requirement that the oceans not destroy themselves sets a lower limit on the energy cost of the field, which, combined with the power available to a caster, restricts the static range to about 1~cm. Three-dimensional simulations of the nonlinear antisymmetric sector indicate that self-bound lumps (magic bolts) persist when their field rotates, and that a bond-strengthening field repels them. Requiring that a visibly slow bolt survive in air for about 1~s limits the spin coupling to roughly $7\times10^{-5}$ of the symmetric coupling. As a result, electromagnets cannot mechanize magic, and the likely starting point of industrialization is a heat pump that combines ordinary mechanical power with crystals that retain a field in the way a magnet does (magic stones). We separate the assumptions chosen to match the depictions from the results that follow from them, and discuss the robustness and limits of the conclusions.
+\end{abstract}
+
+\section{Introduction}
+
+If magic can be learned, and if the same conditions reproduce the same result, then magic obeys regularities. Regular phenomena can be measured, expressed in equations, and turned into engineering. Suppose, then, that the magic of ordinary fantasy were written down as physical law. What would the civilization of that world look like?
+
+A common answer is that magic solves every problem, so science never develops and society remains medieval. We examine that answer without fixing the conclusion in advance. The \textbf{depictions of magic are the input}, the \textbf{civilization is the output}, and a minimal physical theory connects the two. We call this theory \textbf{General Magic Theory}, where ``general'' means that it addresses the depictions common to fantasy in general and not the setting of a particular work. An inferred civilization that differs from the usual ones does not count as a failure of the theory. A depiction that cannot be reproduced, on the other hand, must either change the theory or be listed openly as unexplained.
+
+The main results are as follows.
+\begin{enumerate}
+\item The assumption of ``pure modulation'', in which the field changes only the depth of bonds, yields a scaling law that links strengthening to temperature (Sec.~\ref{sec:scaling}).
+\item The stability of matter constrains the cost, the range, and the sign asymmetry of the field (Secs.~\ref{sec:stability}--\ref{sec:runaway}).
+\item Numerical solutions of the nonlinear antisymmetric equations determine the behaviour of magic bolts and barriers (Sec.~\ref{sec:numerics}).
+\item The main depictions are sorted into those that are explained, those that need reinterpretation, and those that remain unexplained (Sec.~\ref{sec:depictions}).
+\item The stages of civilization are inferred, together with the conditions under which the inference fails (Sec.~\ref{sec:civilization}).
+\end{enumerate}
+
+\section{Method: from depictions to theory}
+
+The input depictions were selected from the author's impression of the genre and are not a statistical survey. Table~\ref{tab:input} lists those treated as essential and what each requires of the theory. Time stops, teleportation, resurrection, and sustained free flight are outside the scope.
+
+\begin{table}[htbp]\centering\small
+\caption{Input depictions and the requirements they place on the theory.}\label{tab:input}
+\begin{tabularx}{\textwidth}{@{}L{0.50\textwidth}Y@{}}
+\toprule Depiction & Requirement\\ \midrule
+Magic weakens with distance; bolts can fly slowly enough to see & The field is massive\\
+Lumps of magic fly without falling apart & Self-interaction\\
+Magic acts selectively on substances and phenomena (elements) & Couplings that differ between materials\\
+Casting is tiring; food and rest restore it (magic points) & Free energy supplied by metabolism\\
+Greater spells need longer incantations & Charging the field takes time\\
+Magic circles and magic stones work without a caster & Matter that retains a field\\
+Healing, barriers, enchantment, individual talent & Combinations of the above\\ \bottomrule
+\end{tabularx}\end{table}
+
+The energy of magic is taken to come from the caster's metabolism. No new energy source called ``mana'' is assumed; the word survives only as a name for the quanta of the field. Casters are regarded as organisms that evolved in the presence of the field and acquired a specialized organ for manipulating it, the \textbf{magic organ}. Changes in material properties are described by the classical field through \textbf{local action}: the response of matter at a point depends only on the value of the field at that point.
+
+Throughout, we distinguish values chosen to match a depiction from results that follow. The former are collected in Table~\ref{tab:chosen} of Sec.~\ref{sec:discussion}. Most numbers are order-of-magnitude estimates.
+
+\section{Theory}
+
+\subsection{The field}
+
+Let the magic field be a real rank-two tensor field $M_{\mu\nu}(x)$. In flat spacetime and without interactions we impose
+\begin{equation}
+(\Box-m^2)M_{\mu\nu}=0,\qquad \partial^\mu M_{\mu\nu}=\partial^\nu M_{\mu\nu}=0 ,
+\end{equation}
+with metric signature $(-,+,+,+)$. The 16 components are subject to 7 independent constraints, which leaves 9 degrees of freedom. In the rest frame the decomposition of the spatial components,
+\begin{equation}
+M_{ij}=\tfrac13M_{kk}\delta_{ij}+M_{[ij]}+\Bigl(M_{(ij)}-\tfrac13M_{kk}\delta_{ij}\Bigr),
+\end{equation}
+corresponds to spin 0 (one component), spin 1 (three), and spin 2 (five). Candidate free actions for the spin-2 and antisymmetric parts are the Fierz--Pauli form~\cite{FP} and the massive Kalb--Ramond form~\cite{KR}. We write $\mS$ and $\mA$ for the masses of the symmetric and antisymmetric parts. Of the symmetric part, the calculations below retain only the spin-0 amplitude $\phi$. The interacting theory is regarded as an effective theory with a cutoff.
+
+\subsection{Why the field does not couple to the stress--energy tensor}\label{sec:kappa}
+
+The simplest coupling is $S_{\rm int}=\kappa\int M_{\mu\nu}T^{\mu\nu}\sqrt{-g}\,d^4x$. Because $T^{\mu\nu}$ is the variation of the matter action with respect to the metric, to first order in $\kappa$
+\begin{equation}
+S_{\rm matter}[g]+S_{\rm int}\simeq S_{\rm matter}[\tilde g],\qquad \tilde g_{\mu\nu}=g_{\mu\nu}+2\kappa M_{(\mu\nu)} .
+\end{equation}
+Such a field is a ``second gravity'' that acts equally on all matter. It cannot harden a rock while leaving everything else alone, it does not change elastic moduli at first order, and it leaves the antisymmetric part uncoupled. It is therefore an unlikely candidate for the main coupling of magic.
+
+\subsection{Pure modulation}
+
+We assume that the symmetric part leaves the position and the floor of a bond's potential well unchanged and alters \textbf{only its depth, measured from the floor}. For a bond along $\bm n$,
+\begin{equation}
+V-V_{\min}=k(\bm n)\,[V_0-V_{\min}],\qquad k(\bm n)=1+\frac{w}{\Eb}\,\bm n\cdot M\bm n ,
+\label{eq:pure}
+\end{equation}
+where $\Eb$ is the bond energy and $w$ is a universal constant. When only the isotropic part matters we write $k=1+w\phi/\Eb$. The energy the field gives to a single bond, $w|M|$, is the same for all materials, so \textbf{magic acts most easily on weak bonds}. The equilibrium response of matter follows from derivatives of a field-dependent free-energy density $f(\varepsilon,E,T,M)$; the stress, the entropy, the electric displacement, and the back-reaction on the field cannot be chosen independently.
+
+Equation~(\ref{eq:pure}) amounts to setting to zero certain terms that symmetry does not forbid, such as the product of $M$ and strain at first order in each. With such terms, casting a spell would deform an object even without a load. Pure modulation is an assumption that we cannot derive. We treat it as the definition of a field that changes constitutive laws.
+
+\subsection{Spin coupling}
+
+The antisymmetric part is taken to be a magnetic-type quantity that changes sign under time reversal. By Onsager's reciprocal relations~\cite{Onsager}, this property is needed for an antisymmetric response to appear in the linear transport coefficients of an isotropic material. We assume that it couples to each electron spin with energy $\ws|M_{[ij]}|$. The ratio $\ws/w$ is fixed by a depiction in Sec.~\ref{sec:air}.
+
+\subsection{Self-interaction}
+
+Let $a$ be the amplitude of the antisymmetric part. We consider the potential
+\begin{equation}
+V=\frac{\mA^2F^2}{2p}\left[\left(1+\frac{a^2}{F^2}\right)^{p}-1\right]+\frac{\mS^2}{2}\left(\phi+c\,a^2\right)^2 ,\qquad 0<p<1 .
+\label{eq:V}
+\end{equation}
+Since $V\ge0$, the vacuum is stable. The first term is an attractive self-interaction, in which the restoring force softens at large amplitude and binds a lump. The second term converts an oscillating $a$ into a static symmetric field, $\phi\simeq-c\,\overline{a^2}$.
+
+We choose the sign of $c$ so that the conversion \textbf{weakens} bonds ($wc>0$). A chemical bond is a pair of electrons with opposite spins, so a field that tries to align spins favours the broken state. More generally, the second-order energy shift $-(\ws a)^2/\Delta$ is larger for a smaller gap $\Delta=\Delta_0+w\phi$, so $a$ pushes $\phi$ towards negative values. This contribution from matter is small, however, and the magnitude of $c$ is assigned to the field itself. The argument for the sign is one of naturalness, assuming a common origin, and not a proof.
+
+\section{Consequences for matter}
+
+\subsection{A scaling law for strengthening and temperature}\label{sec:scaling}
+
+If every bond is multiplied uniformly by $k$, the exponent in the classical configurational partition function becomes $-kV/\kB T$, and
+\begin{equation}
+F_{\rm conf}(\varepsilon,T;k)=k\,F_{\rm conf}(\varepsilon,T/k;1)
+\label{eq:scaling}
+\end{equation}
+holds exactly. A strengthened material behaves as a material whose energy scale is multiplied by $k$ and whose \textbf{temperature is lowered to $T/k$}. Strengthening is equivalent to cooling, and weakening to heating. If $k$ is changed adiabatically, the action of each harmonic vibration is conserved and the temperature is multiplied by $\sqrt k$: for $k=1.5$, 300~K becomes 367~K.
+
+Apply Eq.~(\ref{eq:scaling}) to the yield stress $\sigma_Y$ and the fracture toughness $K_c$, neglecting quantum effects and the shift in the scale of strain rate. The typical crack length beyond which fracture precedes plastic flow is then
+\begin{equation}
+a_c(T;k)=\frac1\pi\left(\frac{K_c}{\sigma_Y}\right)^2=a_c(T/k;1) .
+\end{equation}
+\textbf{Whether an object bends or breaks depends only on $T/k$.} Figure~\ref{fig:steel} shows an example for ferritic steel, using the master curve for fracture toughness~\cite{E1921}, $K_{Jc}=30+70\exp[0.019(\theta-\theta_0)]$~MPa$\sqrt{\rm m}$, and an empirical temperature dependence of the yield stress~\cite{BS7910}, with $\theta_0=-50\,^\circ$C and a room-temperature yield stress of 400~MPa. Strengthening to $k=1.5$ at a constant 300~K lowers the toughness from 331 to 113~MPa$\sqrt{\rm m}$ and $a_c$ from about 220 to 7.5~mm. If the temperature is also raised by the factor $k$, both strength and toughness increase by $k$ and the original ductility is retained. For $k\gtrsim2.7$ the required temperature exceeds about 800~K, and the blade glows red. Face-centred cubic metals, which resist low-temperature embrittlement, need no heating.
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.98\textwidth]{steel.pdf}
+\caption{(a) Fracture toughness and (b) critical crack length of ferritic steel strengthened equally in all directions. Strengthening at constant temperature makes the steel brittle; raising the temperature in proportion to $k$ preserves its ductility.}\label{fig:steel}\end{figure}
+
+\subsection{Stability and range}\label{sec:stability}
+
+Let $u_0$ be the energy density of a field strong enough to change the bonds of iron by a factor of order one. For the same $w|M|$ the fractional change scales as $1/\Eb$, so for a material of bond energy $\Eb$ the corresponding density is $u_0(\Eb/E_{\rm Fe})^2$. Matter vibrates thermally, and weakening its bonds lowers its free energy. For a large body in a uniform field with $k=1+x$, the free-energy density is
+\begin{equation}
+F(x)=u\,x^2+\tfrac32n\kB T\ln(1+x),\qquad u=u_0\left(\frac{\Eb}{E_{\rm Fe}}\right)^2 .
+\end{equation}
+For $u<3n\kB T$ there is no minimum: the material spontaneously generates a field, softens, and falls apart. Among condensed materials that exist in bulk, water gives the strictest condition. Requiring that \textbf{the oceans not destroy themselves} gives
+\begin{equation}
+u_0\gtrsim2.7\times10^{10}\ \mathrm{J/m^3},
+\end{equation}
+and our estimates use this lower limit.
+
+With this value, and with a static range $1/\mS$ of 1~cm, strengthening a steel sword of mass 1~kg and length 1~m requires a field energy of 0.85~MJ for $k=1.2$ and 5.3~MJ for $k=1.5$. With a range of 3~cm, $k=1.5$ would require about 22~MJ. A glycogen store of about 8~MJ and a conversion efficiency of 50\% give a caster about 4~MJ of field energy per day, so the range must be about 1~cm. Enchantment is performed by touch. From here on we take $1/\mS=1$~cm and $1/\mA=2.5$~cm.
+
+Table~\ref{tab:materials} compares materials. Water and air are easy to work with, and metals are hard. Silver costs about half as much to strengthen as iron and is also face-centred cubic, which makes it well suited to enchantment.
+
+\begin{table}[htbp]\centering\small
+\caption{Bond energies, approximated by cohesive energies per particle~\cite{Kittel}, and the field cost of strengthening each material by the same fraction.}\label{tab:materials}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+ & Nitrogen & Water & Silver & Copper & Iron & Diamond & Tungsten\\ \midrule
+$\Eb$ [eV] & 0.07 & 0.53 & 2.95 & 3.49 & 4.28 & 7.37 & 8.90\\
+Response (iron $=1$) & 59 & 8.1 & 1.5 & 1.2 & 1 & 0.58 & 0.48\\
+Cost (iron $=1$) & 0.0003 & 0.015 & 0.48 & 0.66 & 1 & 3.0 & 4.3\\ \bottomrule
+\end{tabular}\end{table}
+
+\subsection{Ordinary matter sources only weakening fields}\label{sec:sign}
+
+Matter with energy density $W$, measured from the floor of its potential wells, contributes $f\supset k\,W$ by Eq.~(\ref{eq:pure}). Its back-reaction on the field is $-\partial f/\partial\phi\propto-W\le0$. Whether the energy is thermal vibration or is stored in defects and strain, matter always pushes $\phi$ towards negative values. A static strengthening field therefore requires a special material with an order parameter that couples linearly to the field. Since casters can produce strengthening fields, we assume that such a material exists. We call it a \textbf{thaumic crystal} and suppose that the magic organ also contains it. This result is used in Sec.~\ref{sec:stone}.
+
+\subsection{The limit of direct weakening}\label{sec:runaway}
+
+At small amplitude, Eq.~(\ref{eq:V}) gives the antisymmetric part an effective mass $\meff^2=\mA^2+2\mS^2c\,\phi$. If a caster pushes $\phi$ so far negative that $\meff^2\le0$, the antisymmetric part becomes unstable. A calculation reduced to a single amplitude suggests that small regions remain stable. In the full three-component field, however, the dependent electric-type components scale as $1/\meff^2$, so even a small region is unstable, and the growth rate depends on the numerical grid and does not converge to a definite value. This marks the limit of validity of the effective theory. Requiring that the instability not occur in the oceans gives $c/w\lesssim0.5\eV^{-1}$ when $u_0$ is 1.2 times its lower limit. With this value, direct weakening is possible only up to $w|\phi|\simeq0.16\eV$. The limit does not appear if the antisymmetric part is built up first and $\phi=-c\,a^2$ is allowed to follow it. This may correspond to the depiction that a powerful destructive spell backfires when performed incorrectly, but the theory cannot say what happens beyond the limit.
+
+\section{Simulations of magic bolts and barriers}\label{sec:numerics}
+
+\subsection{Equations and method}
+
+The antisymmetric part consists of three magnetic-type components $\bm b$ and three dependent electric-type components $\bm e$. We replace $a^2$ in Eq.~(\ref{eq:V}) by $X=b^2-e^2$, let $\bm\Pi$ be the momentum conjugate to $\bm b$, and define $U=2\,\partial V/\partial X$ at fixed $\phi$. The equations are
+\begin{equation}
+\dot{\bm b}=\bm\Pi-\nabla\times\bm e,\qquad
+\dot{\bm\Pi}=\nabla(\nabla\cdot\bm b)-U\bm b,\qquad
+U\,\bm e=-\nabla\times\bm\Pi ,
+\end{equation}
+together with $\ddot\phi=\nabla^2\phi-\mS^2(\phi+cX)$. The components of $\bm e$ are solved algebraically at each point. We use second-order central differences in space and a fourth-order Runge--Kutta scheme in time, with grid spacings of 0.45--0.65, grids of $60^3$--$80^3$ points, and time steps of 0.12--0.18, all in units of $1/\mA$. A small numerical dissipation damps high wavenumbers, and an absorbing layer surrounds the domain. The initial condition is a Gaussian lump, in some runs with a deformation of about 25\% and surface irregularities of 8\%.
+
+The evolution equations of self-interacting vector fields are known to break down in some circumstances~\cite{Clough,Mou,Coates}. Consider transverse waves on a uniform magnetic-type background $b$, polarized parallel to it. Treating the background as slowly varying and setting $\mA=F=1$ and $c=0$, we find
+\begin{equation}
+\omega^2=(U+k^2)\,\frac{1+(2p-1)b^2}{1+b^2},\qquad U=(1+b^2)^{p-1} ,
+\label{eq:hyper}
+\end{equation}
+where $k$ here denotes the wavenumber. For $p<\tfrac12$ a strong background gives $\omega^2<0$, with faster growth at shorter wavelengths, so $p\ge\tfrac12$ is required. The boundary case $p=\tfrac12$ resembles Born--Infeld electrodynamics~\cite{BI}. We also computed growth rates numerically on oscillating and rotating backgrounds and found no anomalous short-wavelength growth for $p=0.55$--$0.93$.
+
+\subsection{Stability of lumps}
+
+Figure~\ref{fig:lumps} shows the energy of the lumps over time. Lumps in which the direction of $\bm b$ rotates kept about 90\% or more of their energy up to $t\simeq140$--150 (about 12~ns), even with deformation and irregularities. Large-amplitude lumps in which $\bm b$ oscillates along a line behaved differently: as $\bm b$ approached zero, $\bm e$ grew, the field steepened, and the calculation broke down. Changing the grid spacing and the numerical dissipation did not remove this difference. For $p=0.93$, lumps spread and disappeared unless the central amplitude exceeded about 6--8~$F$. Three-dimensional simulations of a low-energy effective theory of a vector field have reported long-lived linearly polarized oscillons as well~\cite{Zhang}; the breakdown found here applies to large amplitudes with the present form of the potential.
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.80\textwidth]{lumps.pdf}
+\caption{Energy of lumps in three-dimensional simulations. Rotating lumps persist if their amplitude is large enough. Crosses mark the approximate times at which runs with linearly oscillating lumps broke down; their vertical positions have no meaning.}\label{fig:lumps}\end{figure}
+
+For a visible bolt to fly for 1~s, a lump must live for about $10^{10}$ in units of $1/\mA$, which is beyond direct simulation. A study of scalar fields with the same form of potential~\cite{Olle} reports that the lifetime grows exponentially as $p\to1$ and reaches about $10^{14}/m$ at $p=0.95$. Extrapolating with the approximate formula of that paper, normalized to this value, we need $p\gtrsim0.93$. The lump then has a radius of $\sqrt{2/(1-p)}/\mA\simeq13$~cm and a full width at half maximum of about 22~cm in amplitude.
+
+With the simplest conversion, $M_{(ij)}\propto M_{[ik]}M_{[kj]}$, the static symmetric field carried by a rotating lump is anisotropic. If $\vartheta$ is the angle between a bond and the normal to the plane of rotation,
+\begin{equation}
+k(\vartheta)=1-\tfrac12C\,b^2(1+\cos^2\vartheta),\qquad C>0 .
+\end{equation}
+Bonds perpendicular to the plane of rotation are weakened twice as much as bonds within it, so matter tends to split along the plane of rotation.
+
+\subsection{Barriers}
+
+A strengthening field, $\phi>0$, increases $\meff$ and acts as an energy barrier for a lump. In an axisymmetric calculation reduced to two amplitudes, we sent moving lumps against a static wall of width about $1/\mA$ and determined the strength needed to reflect them (Fig.~\ref{fig:barrier}). At low speed the result is
+\begin{equation}
+c\,\phi\simeq0.47\,(\gamma-1) .
+\end{equation}
+Calculations with the three-component field confirmed that a rotating lump placed at rest moves away from a strengthening wall and towards a weakening one.
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.60\textwidth]{barrier.pdf}
+\caption{Wall strength needed to reflect a lump ($p=0.5$, $cF=0.1$, $\mS=2.5\mA$). Speeds are in units of the speed of light.}\label{fig:barrier}\end{figure}
+
+A lump slow enough to be seen has a tiny mass and a tiny kinetic energy, so a very weak field deflects it. A wall with $w\phi=1$~meV costs about 30~J per square metre and reflects lumps moving at up to about 5\% of the speed of light. It has no effect on stones or arrows. Stopping solid objects requires a wall of solidified air (Sec.~\ref{sec:elements}), which costs about 2.5~MJ per square metre. This is the origin of the distinction between a cheap \textbf{magical barrier} and an expensive \textbf{physical barrier}.
+
+\subsection{Damping in air and the limit on spin coupling}\label{sec:air}
+
+The antisymmetric part acts on electron spins and is therefore absorbed by oxygen, whose molecules are magnetic. Absorption at the rotation frequency of the lump, about 1.9~GHz, can be calibrated against the attenuation of radio waves of the same frequency in dry air. Taking about 0.0066~dB/km from the Debye term for oxygen in ITU-R P.676~\cite{ITU}, we find a lifetime independent of amplitude,
+\begin{equation}
+\tau_{\rm air}\simeq44\ \mu\mathrm{s}\times\left(\frac{10^{-2}}{\ws/w}\right)^2 .
+\end{equation}
+For a visible bolt to survive in air for about 1~s, $\ws/w\lesssim7\times10^{-5}$ is required. We adopt this upper limit.
+
+\subsection{Impact}
+
+Thermal vibration in a target produces $\phi<0$ in and around it (Sec.~\ref{sec:sign}), so $\meff$ is smaller inside the target than in vacuum. The lump is drawn in and breaks up into waves of the antisymmetric field. If the target is at rest, the frequency of the waves is conserved and remains below the vacuum cutoff, so the waves cannot leave. In a calculation with a ball of radius $6/\mA$ (15~cm), about 40\% of the energy stayed inside the target up to about 20~ns (Fig.~\ref{fig:target}).
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.66\textwidth]{target.pdf}
+\caption{Energy of a lump striking a spherical target ($p=0.7$, with $\meff^2$ lowered by about 0.31 inside the target). About 2\% was absorbed during the simulated time.}\label{fig:target}\end{figure}
+
+In water and in living bodies, the disordered waves make $\phi$ oscillate, and heat is released because molecular rearrangement cannot keep up. With a structural relaxation time of 5~ps for water and a configurational heat capacity of 40~J/(mol\,K), absorption takes 0.1 to a few microseconds. A 100~kJ lump warms a region of radius 15~cm by only about 0.7~K. However, the heat enters faster than pressure can escape, and a pressure wave of about 0.6~MPa results. Iron absorbs quickly through its magnetization, so iron armour is heated abruptly and tends to crack. A magic bolt is not a bomb; it is a means of raising pressure inside its target.
+
+\section{Comparison with the depictions}\label{sec:depictions}
+
+\subsection{Fire and ice}
+
+Equation~(\ref{eq:scaling}) allows fire and ice to be produced in two ways. The first moves heat. Rapid strengthening multiplies the temperature by $\sqrt k$ and rapid release divides it by $\sqrt k$, so a cycle that alternates these steps with heat rejection and heat uptake is a heat pump. If $q$ is the square root of the ratio of the two values of $k$, the classical approximation gives
+\begin{equation}
+Q_c=C_v\left(T_c-\frac{T_h}{q}\right),\qquad \mathrm{COP}=\frac{1}{q-1} ,
+\label{eq:cop}
+\end{equation}
+where $T_c$ and $T_h$ are the cold-side and hot-side temperatures and $C_v$ is the heat capacity of the working substance. The cycle requires $q>T_h/T_c$. Ice magic must always reject its heat somewhere. The second way moves a threshold. Strengthening the bonds of water by about 7\% raises its melting point to $20\,^\circ$C, and weakening the bonds of a fuel by about half brings it to the point of ignition at room temperature. Combustion releases heat and sustains itself, whereas freezing releases heat and stops itself. \textbf{Fire is easy, and ice is hard.}
+
+\subsection{Wind and lightning}\label{sec:elements}
+
+The molecules of a gas are almost unbound, so the field cannot push air directly. Wind is produced through a solid resonator, such as a staff or a fan, whose pulsation drives the air. If intermolecular attraction is multiplied by $k\simeq300/63\simeq4.8$, on the other hand, nitrogen becomes solid at room temperature. The nitrogen partial pressure required is about 59~kPa, and the atmosphere provides about 79~kPa. The field for a blade 10~cm long costs about 4~kJ. Applied to small objects, the stability condition of Sec.~\ref{sec:stability} limits solidified air to a thickness of about 1.7~mm: \textbf{it forms blades, not blocks}. It can be maintained only within about 1~cm of the caster, so a flying wind blade must be reinterpreted as a lump of magic that splits matter along its plane of rotation.
+
+A field of 0.3~eV, typical of a mid-level spell, changes the ionization energies of air (12--16~eV) by only about 2\%, so direct ionization is difficult. Lightning is instead generated electrically: the antisymmetric part drives the magnetization of an iron core inside a coil.
+
+\subsection{Magic stones}\label{sec:stone}
+
+Magic stones fall into two classes. The \textbf{battery type} is a crystal that stores energy in defects and is accompanied only by a weakening field. Radiation-damaged graphite, for example, is known to store up to 2.7~MJ/kg~\cite{Mittal}. The \textbf{magnet type} is a thaumic crystal with an order parameter $P$, and it maintains a field without consuming it. In the mean-field approximation, with $y=\phi/\phi_s$ and with $S(P)$ the configurational entropy per site in units of $\kB$, we write
+\begin{align}
+f={}&-\tfrac12n\kB T_{\rm sr}P^2-n\kB T\,S(P)+u_s(y^2-2yP)-2u_s\frac{\phi_m}{\phi_s}P\nonumber\\
+&+\tfrac32n_a\kB T\ln\!\left[1+\frac{w(\phi+\phi_m)}{\Eb}\right] .
+\label{eq:stone}
+\end{align}
+Here $\phi_s$ is the saturated field, $u_s$ its energy density, $\phi_m$ the field of another stone used as a template, $T_{\rm sr}$ the short-range contribution to the transition temperature, and $n$ and $n_a$ the densities of ordering sites and of atoms. The last term comes from thermal vibration and always favours the weakening direction.
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.98\textwidth]{stone.pdf}
+\caption{Magnet-type magic stones. (a) Free energy; the minimum on the right (strengthening) is metastable. (b) Template strength needed to obtain a strengthening stone by cooling through the transition ($n=10^{28}$~m$^{-3}$). Below the dashed line, a stone of equal strength can serve as the template.}\label{fig:stone}\end{figure}
+
+A stone cooled through its transition without a template always becomes a weakening stone (Fig.~\ref{fig:stone}). Copying the strengthening direction requires a template stronger than the stone itself when the stone is weak, and a template of equal strength suffices when it is strong. Stones that are too strong are short-lived, however. In the example with $T_c=600$~K, only a narrow window of $w\phi_s\simeq0.07$--0.1~eV could be both copied and kept for a long time. If short-range interactions do not oppose the order, $u_s\le\tfrac12n\kB T_c$ limits the field to about 0.17~eV for these values of $n$ and $T_c$. For iron this is a strengthening of about 4\%: \textbf{stones alone cannot strengthen metals substantially}.
+
+If the magic organ contains thaumic crystal, magic stones should be found in the bodies of creatures that possess such an organ and in the strata where their remains have accumulated.
+
+\subsection{Healing}
+
+Tissue with a modified $k$ behaves as if it had been warmed or cooled while its actual temperature stays the same. At $k=0.92$ (equivalent to about $65\,^\circ$C) blood and proteins coagulate, which stops bleeding and closes wounds. At $k=1.10$ (about $8\,^\circ$C) nerve conduction stops, and at $k=1.08$ (about $14\,^\circ$C) metabolism falls to about one eighth. For a region 1~cm in radius, each of these needs a field energy of around 100~J. Acceleration of healing through the temperature effect is limited to a factor of about 1.6 if the equivalent temperature may not exceed $42\,^\circ$C, and lost tissue can be replaced no faster than cells divide.
+
+A static field cannot form a pattern finer than about $z$ at a depth $z$. It cannot address individual cells, which are about 10~$\mu$m across. \textbf{The magic field can deliver energy and signals, but not a blueprint.} The information about the correct form must reside in the body, and positional memory in salamander limbs~\cite{Otsuki} is a real example. Reports that weak magnetic fields alter planarian regeneration through reactive oxygen species~\cite{VanHuizen,Kinsey} suggest that the antisymmetric part might act as a signal for regeneration. The mechanism by which large missing structures regrow is left as an open problem.
+
+Table~\ref{tab:verdict} summarizes the verdicts on the main depictions.
+
+\begin{table}[htbp]\centering\small
+\caption{Verdicts on the main depictions.}\label{tab:verdict}
+\begin{tabularx}{\textwidth}{@{}L{0.15\textwidth}L{0.36\textwidth}Y@{}}
+\toprule Verdict & Depiction & Reason\\ \midrule
+Explained & Enchantment by touch, magical barriers, fire and ice, stopping bleeding and pain, magic stones, metal armour being weak against magic & Range, pure modulation, spin coupling, magnet-type crystals\\ \addlinespace
+Reinterpreted & Flying wind blades & Not a blade of air but a rotating lump of magic\\
+ & Exploding magic bolts & An absorber such as iron powder is needed\\
+ & Permanently enchanted swords & Stones give a few percent; larger strengthening lasts only while the caster touches the blade\\ \addlinespace
+Not explained & Pale blue glow of enchantment & Incandescence has the wrong colour, and a discharge needs a source of electric field\\
+ & Limbs regrown in seconds & Contradicts cell division and the supply of material\\
+ & Sustained free flight & Exceeds the power of a caster\\ \bottomrule
+\end{tabularx}\end{table}
+
+\section{Inferences about civilization}\label{sec:civilization}
+
+Physics alone does not determine a unique civilization. Everything in this section is hypothesis.
+
+\subsection{Constraints}
+
+A caster delivers about 1~kW and about 4~MJ per day, roughly the work of two manual labourers. A million casters would average only about 46~MW, so \textbf{casters are not a source of power}. Magic creates no free energy, and the primary energy sources are the same as in reality. The value of magic lies in changing the properties of matter without adding heat.
+
+Electromagnets cannot mechanize magic. With the adopted value of $\ws$, saturated iron produces an antisymmetric field of about 2~meV, and the symmetric field derived from it shifts the boiling point of water by only about 1~mK.
+
+\subsection{The starting point of industrialization}
+
+A weakening stone can be made simply by heating a thaumic crystal and letting it cool (Sec.~\ref{sec:stone}). Moving a water-based working fluid in and out of its field operates the heat pump of Eq.~(\ref{eq:cop}) with nothing more than the mechanical power of a water wheel or a steam engine. For a stone with $w\phi=-0.08\eV$ ($k=0.85$) pumping heat from 5 to $25\,^\circ$C, the ideal COP is about 12 (the Carnot limit is about 14), and one litre of fluid carries about 14~kJ per cycle. This machine, which resembles a magnetic refrigerator, is the first to turn \textbf{magic detached from the caster} into an industry.
+
+The magic organ controls an individual's spells unconsciously, so personal magic creates little demand for theory. Designing a device, by contrast, requires calculating fields, and it is here that mathematical theory becomes necessary. An arrangement of stones, which is to say a magic circle, physically solves the problem of finding a field from its boundary conditions, and can therefore also serve as a special-purpose analog computer. If the result is read from the change in resistance of metal placed in the field, and if data are stored in the polarization of stones, such devices could develop into \textbf{hybrid digital--analog computers built from microscopic magic circles}.
+
+\subsection{Order of development and the resulting civilization}
+
+We infer the following stages: (1) handcraft by casters; (2) magic stones and magic circles; (3) stones combined with mechanical power; (4) magical refrigeration, heating, food processing, chemistry, and medicine; (5) computation and precision machining; and (6) resonance furnaces that generate the field directly from electric power. A resonance furnace needs high-power microwaves, magnetic crystals, and strengthened walls, so it appears only after electronics is well developed. Because water and organic matter respond more strongly than metals, \textbf{light industry is transformed before heavy industry}.
+
+The resulting civilization has the same energy sources as ours, but it is likely to be ahead in the use of heat near room temperature and in low-temperature processing of matter. Strengthening fields still depend on casters, who remain not as a source of power but as makers of strengthening stones and as specialists within manufacturing processes. Since thaumic crystal is presumably of biological origin, collecting it, farming the creatures that produce it, and mining fossil beds become important industries. In war, barriers stop magic bolts but not bullets, so we infer that casters dominate the battlefield only until firearms become widespread.
+
+\subsection{When civilization stagnates}
+
+If thaumic crystal is scarce and cannot be synthesized, or if its transition temperature is so close to room temperature that polarization is lost, devices do not accumulate, and society continues to rely on the handcraft of casters. The familiar stagnant, medieval world can thus be explained as \textbf{the same theory with different material conditions}.
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What was chosen and what was derived}
+
+Table~\ref{tab:chosen} lists what was chosen to match the depictions or the stability conditions.
+
+\begin{table}[H]\centering\small
+\caption{Values and assumptions chosen to match the depictions or the stability conditions. They do not count as explanations of the depictions they were matched to.}\label{tab:chosen}
+\begin{tabularx}{\textwidth}{@{}L{0.44\textwidth}Y@{}}
+\toprule Chosen & Reason\\ \midrule
+Pure modulation; response $\propto1/\Eb$ & Simplest form\\
+$u_0=2.7\times10^{10}$ J/m$^3$ & Lower limit for the oceans not to destroy themselves\\
+Static range of about 1~cm & Strengthening a sword fits within a caster's daily output\\
+$p\simeq0.93$, $\mS/\mA=2.5$ & Bolts last about 1~s and carry a static field\\
+$wF\lesssim0.03$~eV & A 100~kJ bolt can be formed\\
+$\ws/w\simeq7\times10^{-5}$ & Bolts survive in air for about 1~s\\
+$c/w=0.5$~eV$^{-1}$ & Near the upper limit at which the oceans stay stable against the antisymmetric field\\
+Existence of thaumic crystal, and its $n$ and $T_c$ & Depictions of strengthening magic and magic stones\\ \bottomrule
+\end{tabularx}\end{table}
+
+By contrast, several results followed without being aimed at: the low-temperature embrittlement of strengthened steel, the suitability of silver, the thinness of solidified air, the difference in cost between magical and physical barriers, the fact that ordinary matter sources only weakening fields, the rotation of magic bolts, and the transformation of light industry first.
+
+\subsection{Robustness}
+
+If $u_0$ is 3 or 10 times its lower limit, the field energy needed to strengthen a whole sword by a factor of 1.2 rises from 0.85~MJ to 2.5 or 8.5~MJ, and the maximum strength of a stone falls to about 0.6 or 0.3 of its value. The scaling law, the relative suitability of materials, the distinction between the two kinds of barrier, and the conclusion that casters are not a source of power are unaffected. The stone-driven heat pump still works if several stages are combined. The prediction that liquid nitrogen and liquid oxygen are unstable in volumes larger than about 4~mm is lost once $u_0$ exceeds about 7 times the lower limit.
+
+\subsection{Rejected hypotheses}
+
+Several early hypotheses were rejected while the theory was being built. One of them came from the mistake of choosing a constant to suit the desired conclusion, so we record them in Table~\ref{tab:rejected}.
+
+\begin{table}[H]\centering\small
+\caption{Main hypotheses that were rejected.}\label{tab:rejected}
+\begin{tabularx}{\textwidth}{@{}L{0.44\textwidth}Y@{}}
+\toprule Hypothesis & Reason for rejection\\ \midrule
+$\kappa M_{\mu\nu}T^{\mu\nu}$ is the main coupling & It is a second gravity that obeys the equivalence principle\\
+Mana falling from space is the energy source & Metabolism suffices, and a theory of local action does not need it\\
+The magic field absorbs the heat of ice magic & A heat pump explains it without the extra assumption\\
+Strong weakening is safe if the region is small & The three-component field is unstable even in small regions\\
+Electromagnets start industrialization ($\ws/w\simeq10^{-2}$) & Bolts would last only about 44~$\mu$s in air; the constant had been chosen to suit the civilization\\
+Magic bolts explode on impact & In water and in bodies the energy is absorbed over a large volume and hardly raises the temperature\\ \bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Limitations}
+
+\begin{itemize}
+\item Lumps were followed directly for only about 12~ns, and confinement in a target for about 20~ns. The lifetime of 1~s is an extrapolation from work on scalar fields.
+\item The spin-2 part of the symmetric field and the overall consistency of the interacting theory were not examined. The reflection condition for barriers comes from a calculation reduced to two amplitudes.
+\item We cannot explain why $p$ is close to 1 or why pure modulation should hold.
+\item The response of matter is estimated from cohesive energies per particle and classical statistics, and ignores the complexity of water and living tissue. The lifetime of magic stones depends strongly on the assumed interface energy.
+\item The choice of input depictions reflects the author's impression.
+\item The strong couplings of this theory are presumably incompatible with real experiments. These are the laws of a fictional world.
+\end{itemize}
+
+\section{Conclusion}
+
+A large part of the magic of ordinary fantasy can be described in a unified way starting from a single central assumption: a field that changes the depth of bonds. A scaling law in which strengthening is equivalent to cooling, and weakening to heating, connects the arts of earth, fire, ice, wind, and healing. Nonlinear field calculations yield rotating magic bolts and barriers that repel them. The depiction of bolts slow enough to be seen tightly limits the spin coupling, and it shifts the route to mechanized magic from electromagnets to magic stones.
+
+The civilization of this world neither stagnates because magic is all-powerful nor leaps ahead because it is. Magic does not supply power; it is a means of changing the properties of matter. \textbf{Whether civilization develops or stagnates depends on whether enough field-retaining crystal can be obtained.} Future work should analyse stability with the spin-2 part included, test the long lifetime of lumps directly, and construct a microscopic model of thaumic crystal.
+
+\section*{Use of generative AI and author contributions}
+The author proposed the problem itself; the basic idea of treating magic as a physical field; the extension from a vector field to a tensor field; the evolutionary hypothesis of the magic organ; the view of civilization based on the regularity of magic; and the concepts of analog and hybrid digital--analog computers built from magic circles. While the theory was being consolidated, the author also made explicit, as a basic principle, that material properties change through the local action of the magic field, and separated the role of the classical field from that of mana, its quantum excitation.
+
+The concrete physical models, the mathematical formulation, and the further development of the theory from these ideas were worked out in dialogue between the author and two generative AI systems, ChatGPT (OpenAI) and Claude (Anthropic; Claude Opus 5.6). Generative AI was used extensively to write and run the simulation codes, to search the literature, to prepare the figures, and to write the manuscript in Japanese and English.
+
+The author chose the input depictions and premises, set the direction of the research, and decided which hypotheses to accept or reject at each stage. Generative AI cannot take responsibility for the content and is therefore not listed as an author~\cite{COPE,arXivAI}. The author has not yet completed an independent verification of the equations, the simulations, and the references.
+
+\section*{Supplementary material}
+A script that recomputes the estimates in the text, the source code of the simulations, and the data behind the figures are provided as supplementary material.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\bibitem{FP} M. Fierz and W. Pauli, Proc. R. Soc. Lond. A \textbf{173}, 211 (1939).
+\bibitem{KR} M. Kalb and P. Ramond, Phys. Rev. D \textbf{9}, 2273 (1974).
+\bibitem{Onsager} L. Onsager, Phys. Rev. \textbf{37}, 405 (1931); \textbf{38}, 2265 (1931).
+\bibitem{E1921} ASTM E1921, \textit{Standard Test Method for Determination of Reference Temperature, $T_0$, for Ferritic Steels in the Transition Range}.
+\bibitem{BS7910} BS 7910, \textit{Guide to methods for assessing the acceptability of flaws in metallic structures}.
+\bibitem{Kittel} C. Kittel, \textit{Introduction to Solid State Physics}, 8th ed. (Wiley, 2005).
+\bibitem{Clough} K. Clough, T. Helfer, H. Witek, and E. Berti, Phys. Rev. Lett. \textbf{129}, 151102 (2022).
+\bibitem{Mou} Z.-G. Mou and H.-Y. Zhang, arXiv:2204.11324 (2022).
+\bibitem{Coates} A. Coates and F. M. Ramazano\u{g}lu, Phys. Rev. Lett. \textbf{129}, 151103 (2022).
+\bibitem{BI} M. Born and L. Infeld, Proc. R. Soc. Lond. A \textbf{144}, 425 (1934).
+\bibitem{Zhang} H.-Y. Zhang, M. Jain, and M. A. Amin, Phys. Rev. D \textbf{105}, 096037 (2022).
+\bibitem{Olle} J. Oll\'e, O. Pujol\`as, and F. Rompineve, arXiv:2012.13409 (2020).
+\bibitem{ITU} Recommendation ITU-R P.676-13, \textit{Attenuation by atmospheric gases and related effects} (2022).
+\bibitem{Mittal} R. Mittal \textit{et al.}, arXiv:2008.04032 (2020).
+\bibitem{Otsuki} L. Otsuki \textit{et al.}, Nature \textbf{642}, 730 (2025).
+\bibitem{VanHuizen} A. V. Van Huizen \textit{et al.}, Sci. Adv. \textbf{5}, eaau7201 (2019).
+\bibitem{Kinsey} L. J. Kinsey, A. V. Van Huizen, and W. S. Beane, Front. Phys. \textbf{10}, 1086809 (2023).
+\bibitem{COPE} Committee on Publication Ethics, \textit{Authorship and AI tools}, COPE position statement (2023).
+\bibitem{arXivAI} arXiv, \textit{arXiv announces new policy on ChatGPT and similar tools} (2023).
+\end{thebibliography}
+
+\end{document}

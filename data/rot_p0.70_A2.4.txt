@@ -1,0 +1,9 @@
+t0 E/E0 1.000 shape x/z 1.030 y/z 0.975 |b| 2.36 phi_min -0.279 m2min 0.57 pol 0.58 0.42 0.00
+t19 E/E0 0.993 shape x/z 1.101 y/z 1.116 |b| 2.98 phi_min -0.329 m2min 0.57 pol 0.46 0.53 0.00
+t37 E/E0 0.980 shape x/z 1.063 y/z 1.058 |b| 2.86 phi_min -0.350 m2min 0.55 pol 0.44 0.56 0.00
+t56 E/E0 0.973 shape x/z 1.074 y/z 1.019 |b| 3.07 phi_min -0.438 m2min 0.52 pol 0.59 0.40 0.00
+t75 E/E0 0.970 shape x/z 1.022 y/z 1.106 |b| 3.39 phi_min -0.530 m2min 0.50 pol 0.40 0.60 0.00
+t94 E/E0 0.968 shape x/z 1.130 y/z 1.111 |b| 3.40 phi_min -0.510 m2min 0.51 pol 0.53 0.47 0.00
+t112 E/E0 0.965 shape x/z 1.075 y/z 1.028 |b| 3.04 phi_min -0.377 m2min 0.55 pol 0.56 0.44 0.00
+t131 E/E0 0.962 shape x/z 1.024 y/z 1.094 |b| 2.56 phi_min -0.219 m2min 0.61 pol 0.45 0.55 0.00
+t150 E/E0 0.959 shape x/z 1.097 y/z 1.085 |b| 2.67 phi_min -0.236 m2min 0.61 pol 0.47 0.53 0.00

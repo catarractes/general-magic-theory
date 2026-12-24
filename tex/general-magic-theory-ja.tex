@@ -1,0 +1,427 @@
+% XeLaTeX でコンパイルする（Overleaf では Menu > Compiler > XeLaTeX）
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK JP}[ItalicFont={Noto Serif CJK JP},ItalicFeatures={FakeSlant=0.2}]
+\newfontfamily\latinfont{DejaVu Serif}
+\setsansfont{Noto Sans CJK JP}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt minus 0.1pt
+\usepackage{float,graphicx,booktabs,tabularx,array,caption,titlesec,enumitem}
+\usepackage[hidelinks,pdfauthor={Stefanus Benedictus Catarractes},pdftitle={一般魔法理論 (General Magic Theory)}]{hyperref}
+\graphicspath{{../figures/ja/}{figures/ja/}}
+\linespread{1.22}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\captionsetup{font=small,labelfont={sf,bf},labelsep=quad}
+\renewcommand{\figurename}{図}\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}\renewcommand{\abstractname}{概要}
+\titleformat{\section}{\large\sffamily\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .5ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .4ex}{.6ex}
+\setlist{itemsep=1pt,topsep=3pt,leftmargin=1.8em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\eV}{\,\mathrm{eV}}
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\Eb}{E_{\mathrm b}}
+\newcommand{\ws}{w_{\mathrm s}}
+\newcommand{\mA}{m_{\mathrm A}}
+\newcommand{\mS}{m_{\mathrm S}}
+\newcommand{\meff}{m_{\mathrm{A,eff}}}
+
+\title{\sffamily\bfseries 一般魔法理論\\[2pt]
+\large General Magic Theory\\[8pt]
+\large 物質の結合を変調する二階テンソル場としての「魔力」と、その文明論的帰結}
+\author{Stefanus Benedictus Catarractes}
+\date{2026年12月24日}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+ファンタジー作品に共通する魔法の描写を観測事実とみなし、それを再現する最小の有効場の理論を構成したうえで、そこから成立する文明を推論する。この枠組みを一般魔法理論と呼ぶ。本稿は架空の自然法則についての思考実験であり、現実に魔力が存在するという主張ではない。魔力を有質量の実二階テンソル場 $M_{\mu\nu}$ とし、対称成分が原子間および分子間の結合の深さを、反対称成分が電子スピンを変調すると仮定する。この仮定から、(i) 強化した物質は「エネルギーの尺度が $k$ 倍、温度が $T/k$」の物質と等価になり、強化した鋼は低温脆性を示すこと、(ii) 普通の物質は結合を弱める場しか作れないこと、(iii) 海が自壊しないという条件が場のコストの下限を与え、術者の出力と合わせると静的な射程が約 1~cm に限られることを示す。反対称成分の非線形な場の方程式を三次元で数値的に解き、自己束縛した塊（魔力弾）が残るのは場が回転する場合であり、結合を強める場がそれを弾き返すことを見いだした。目で追える魔力弾が空気中を約 1~s 飛べるという描写は、スピン結合の強さを対称成分の約 $7\times10^{-5}$ 倍以下に制限する。その結果、電磁石による魔法の機械化は成り立たず、磁石に似た性質をもつ結晶（魔石）と動力によるヒートポンプが、産業化の起点になると推論される。描写に合わせて選んだ仮定と、そこから導かれた結果を区別し、結論の頑健さと理論の限界を議論する。
+\end{abstract}
+
+\renewcommand{\abstractname}{Abstract}
+\begin{abstract}
+\noindent\small
+We treat the common depictions of magic in fantasy fiction as observational input, construct a minimal effective field theory that reproduces them, and infer the civilization that would follow. We call this framework General Magic Theory. This is a thought experiment about fictional laws of nature, not a claim that magic exists. Magic is modelled as a massive real rank-two tensor field whose symmetric part modulates the depth of interatomic and intermolecular bonds and whose antisymmetric part couples weakly to electron spin. A uniformly strengthened solid is shown to be equivalent to the original solid with its energy scale multiplied by $k$ and its temperature divided by $k$, so strengthened ferritic steel becomes brittle unless it is heated. Ordinary matter can source only bond-weakening fields. Three-dimensional simulations of the nonlinear antisymmetric sector indicate that self-bound lumps persist when their polarization rotates, and that a bond-strengthening field repels them. Requiring visible, slow projectiles to survive in air bounds the spin coupling and excludes magnetization by electric currents as a route to mechanized magic. The likely starting point of industrialization is instead a heat pump that combines field-retaining crystals with ordinary mechanical power.
+\end{abstract}
+
+\section{序論}
+
+魔法が習得でき、同じ条件で同じ結果を再現できるなら、そこには規則性がある。規則性のある現象は、測定し、数式で表し、工学に応用できる。では、一般的なファンタジーの魔法を物理法則として書き下したとき、その世界の文明はどのような姿になるだろうか。
+
+「魔法で何でも解決できるので科学技術は発展せず、中世風の社会が続く」という想定はよく見られる。本稿はこの想定の当否を、結論を先に決めずに検討する。そのために、魔法の\textbf{描写を入力}、\textbf{文明を出力}とし、両者を最小の物理理論でつなぐ。この理論を\textbf{一般魔法理論}（General Magic Theory）と呼ぶ。「一般」は、特定の作品ではなく、一般的なファンタジーの描写を対象とすることを指す。文明が一般的な作品と異なっても理論の失敗とはみなさない。一方、描写を再現できなければ理論を修正するか、再現できない描写として明示する。
+
+本稿の主な結果は次のとおりである。
+\begin{enumerate}
+\item 結合の深さだけを変える「純粋変調」の仮定から、強化と温度を結びつける相似則を導く（\ref{sec:scaling}節）。
+\item 物質の安定性から、場のコスト、射程、場の向きの非対称性を制限する（\ref{sec:stability}節）。
+\item 反対称成分の非線形方程式を解き、魔力弾と障壁の性質を調べる（\ref{sec:numerics}節）。
+\item 主要な描写を、説明できるもの、読み替えが必要なもの、説明できないものに分ける（\ref{sec:depictions}節）。
+\item 文明の発展段階を推論し、それが崩れる条件を示す（\ref{sec:civilization}節）。
+\end{enumerate}
+
+\section{方法：描写から理論へ}
+
+入力とする描写は、著者の印象に基づいて選んだものであり、作品を数えた統計ではない。必須とした描写と、それが理論に求める性質を表\ref{tab:input}に示す。時間停止、転移、死者蘇生、長時間の自由な飛行は対象外とした。
+
+\begin{table}[htbp]\centering\small
+\caption{入力とした描写と、理論への要求}\label{tab:input}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}Y@{}}
+\toprule 描写 & 要求される性質\\ \midrule
+距離とともに効かなくなる。目で追える速さの弾がある & 場が質量をもつ\\
+塊が崩れずに飛ぶ & 自己相互作用\\
+物質や現象を選んで作用する（属性） & 物質ごとに異なる結合\\
+使うと疲れ、食べて休むと戻る（MP） & 代謝に由来する自由エネルギー\\
+大きな魔法ほど詠唱が長い & 場への充電に時間がかかる\\
+魔法陣や魔石が術者なしで働く & 場を保つ物質の存在\\
+回復魔法、障壁、付与、個人差 & 以上の組合せで説明する\\ \bottomrule
+\end{tabularx}\end{table}
+
+魔力のエネルギーは術者の代謝から供給するとし、「マナ」という新しいエネルギー源は仮定しない。術者は、魔力のある環境での進化を通じて、魔力を操る特殊な器官（\textbf{魔導器官}）を獲得した生物と考える。創作で言うマナは、場の量子的な励起の呼び名としてのみ残し、物性の変化は古典的な場の\textbf{近接作用}で記述する。すなわち、ある点の物質の応答は、その点での場の値だけで決まる。
+
+以下では、描写に合わせて選んだ値と、そこから導かれた結果を区別する。前者は\ref{sec:discussion}節の表\ref{tab:chosen}にまとめる。数値の多くは桁を見るための概算である。
+
+\section{理論}
+
+\subsection{場}
+
+魔力場を実二階テンソル場 $M_{\mu\nu}(x)$ とする。平坦な時空で相互作用を無視し、
+\begin{equation}
+(\Box-m^2)M_{\mu\nu}=0,\qquad \partial^\mu M_{\mu\nu}=\partial^\nu M_{\mu\nu}=0
+\end{equation}
+を課すと、16 成分に対し独立な拘束は 7 個で、自由度は 9 になる（計量の符号は $-+++$）。静止系での空間成分の分解
+\begin{equation}
+M_{ij}=\tfrac13M_{kk}\delta_{ij}+M_{[ij]}+\Bigl(M_{(ij)}-\tfrac13M_{kk}\delta_{ij}\Bigr)
+\end{equation}
+は、それぞれスピン 0（1 成分）、スピン 1（3 成分）、スピン 2（5 成分）に対応する。スピン 2 と反対称成分の自由場としては、Fierz--Pauli 型\cite{FP} と質量をもつ Kalb--Ramond 型\cite{KR} が候補になる。以下では対称成分の質量を $\mS$、反対称成分の質量を $\mA$ とし、本稿の計算では対称成分のうちスピン 0 の振幅 $\phi$ だけを扱う。相互作用を含む理論はカットオフをもつ有効理論とみなす。
+
+\subsection{なぜエネルギー運動量テンソルに結合させないか}\label{sec:kappa}
+
+もっとも素朴な結合は $S_{\rm int}=\kappa\int M_{\mu\nu}T^{\mu\nu}\sqrt{-g}\,d^4x$ である。$T^{\mu\nu}$ は物質作用を計量で変分したものなので、$\kappa$ の 1 次で
+\begin{equation}
+S_{\rm matter}[g]+S_{\rm int}\simeq S_{\rm matter}[\tilde g],\qquad \tilde g_{\mu\nu}=g_{\mu\nu}+2\kappa M_{(\mu\nu)}
+\end{equation}
+となる。この結合は全物質に等しく働く「第二の重力」であり、岩だけを硬くすることはできず、弾性率も 1 次では変わらない。反対称成分は結合しない。したがって魔法の主な結合とは考えにくい。
+
+\subsection{純粋変調の仮定}
+
+対称成分は、結合のポテンシャルの谷の位置と底の高さを変えず、\textbf{底から測った深さだけ}を変えると仮定する。方向 $\bm n$ の結合について
+\begin{equation}
+V-V_{\min}=k(\bm n)\,[V_0-V_{\min}],\qquad k(\bm n)=1+\frac{w}{\Eb}\,\bm n\cdot M\bm n ,
+\label{eq:pure}
+\end{equation}
+ここで $\Eb$ は結合エネルギー、$w$ は物質によらない普遍定数である（等方成分だけを表すときは $k=1+w\phi/\Eb$ と書く）。場が結合 1 本に渡すエネルギーは物質によらず $w|M|$ であり、\textbf{弱い結合ほど魔法が効きやすい}。物質側の平衡応答は、場に依存する自由エネルギー密度 $f(\varepsilon,E,T,M)$ の微分で決まり、応力、エントロピー、電気変位、場への反作用は独立に選べない。
+
+式(\ref{eq:pure})は、対称性では禁止できない項、すなわち $M$ とひずみの 1 次どうしの積などをゼロと置くことに等しい。これがあると、魔法をかけただけで物体が変形する。純粋変調は導出できない仮定であり、「構成則を変える場」とは何かの定義とみなす。
+
+\subsection{スピン結合}
+
+反対称成分は、時間反転で符号を変える磁場型の量とする。Onsager の相反定理\cite{Onsager} により、等方的な物質の線形の輸送係数に反対称な応答が現れるには、この性質が必要である。反対称成分は電子スピンに 1 個あたり $\ws|M_{[ij]}|$ のエネルギーで結合すると仮定する。$\ws/w$ の大きさは\ref{sec:air}節で描写から決める。
+
+\subsection{自己相互作用}
+
+反対称成分の振幅を $a$ として、次のポテンシャルを考える。
+\begin{equation}
+V=\frac{\mA^2F^2}{2p}\left[\left(1+\frac{a^2}{F^2}\right)^{p}-1\right]+\frac{\mS^2}{2}\left(\phi+c\,a^2\right)^2 ,\qquad 0<p<1 .
+\label{eq:V}
+\end{equation}
+$V\ge0$ なので真空は安定である。第 1 項は振幅が大きいほど復元力が弱くなる引力的な自己相互作用で、塊を束縛する。第 2 項は、振動する $a$ から静的な対称成分 $\phi\simeq-c\,\overline{a^2}$ を作る。
+
+$c$ の符号は、結合を\textbf{弱める}向き（$wc>0$）とした。化学結合は逆向きスピンの電子対なので、スピンを揃えようとする場の中では、結合が切れた状態のほうが得をする。より一般に、2 次の摂動によるエネルギー低下 $-(\ws a)^2/\Delta$ は、ギャップ $\Delta=\Delta_0+w\phi$ が小さいほど大きいので、$a$ は $\phi$ を負の側へ押す。ただし物質からのこの寄与は小さく、$c$ の大きさは場の性質として与える。符号の議論は証明ではなく、起源が同じ場合の自然さの議論である。
+
+\section{物質についての帰結}
+
+\subsection{強化と温度の相似則}\label{sec:scaling}
+
+すべての結合を一様に $k$ 倍したとき、古典統計では配置部分の分配関数の指数が $-kV/\kB T$ になるので、
+\begin{equation}
+F_{\rm conf}(\varepsilon,T;k)=k\,F_{\rm conf}(\varepsilon,T/k;1)
+\label{eq:scaling}
+\end{equation}
+が厳密に成り立つ。強化した物質は、エネルギーの尺度が $k$ 倍で\textbf{温度が $T/k$ に下がった}物質として振る舞う。強化は冷却に、軟化は加熱に相当する。また、断熱的に $k$ を変えると調和振動の作用が保たれるので、温度は $\sqrt k$ 倍になる。$k=1.5$ では 300~K が 367~K になる。
+
+式(\ref{eq:scaling})を降伏応力 $\sigma_Y$ と破壊靱性 $K_c$ に適用し、変形速度の尺度のずれと量子効果を無視すると、塑性変形より先に亀裂が走り始める長さの目安は
+\begin{equation}
+a_c(T;k)=\frac1\pi\left(\frac{K_c}{\sigma_Y}\right)^2=a_c(T/k;1)
+\end{equation}
+となり、\textbf{曲がるか折れるかは $T/k$ だけで決まる}。フェライト鋼の破壊靱性のマスターカーブ\cite{E1921} $K_{Jc}=30+70\exp[0.019(\theta-\theta_0)]$~MPa$\sqrt{\rm m}$ と、降伏応力の温度依存の経験式\cite{BS7910}を用い、$\theta_0=-50$~℃、室温の降伏応力を 400~MPa とした例を図\ref{fig:steel}に示す。300~K のまま $k=1.5$ に強化すると、靱性は 331 から 113~MPa$\sqrt{\rm m}$ に、$a_c$ は約 220 から 7.5~mm に下がる。温度も $k$ 倍に上げれば、強さと靱性はともに $k$ 倍になり、粘りは元のまま残る。$k\gtrsim2.7$ では必要な温度が約 800~K を超え、刀身は赤熱する。低温脆性を示しにくい面心立方の金属なら、加熱は要らない。
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.98\textwidth]{steel.pdf}
+\caption{全方向に強化したフェライト鋼の (a) 破壊靱性と (b) 臨界亀裂長。温度を変えずに強化すると脆くなり、温度を $k$ に比例して上げると粘りが保たれる。}\label{fig:steel}\end{figure}
+
+\subsection{安定条件と射程}\label{sec:stability}
+
+鉄の結合を $O(1)$ だけ変えるときの場のエネルギー密度を $u_0$ とする。同じ $w|M|$ に対する変化の割合は $1/\Eb$ に比例するので、結合エネルギー $\Eb$ の物質では $u_0(\Eb/E_{\rm Fe})^2$ になる。物質は熱振動しており、結合を弱めると自由エネルギーが下がる。一様な場の中の大きな物体について、$k=1+x$ のときの自由エネルギー密度は
+\begin{equation}
+F(x)=u\,x^2+\tfrac32n\kB T\ln(1+x),\qquad u=u_0\left(\frac{\Eb}{E_{\rm Fe}}\right)^2
+\end{equation}
+である。$u<3n\kB T$ では極小がなく、物質は自発的に場を生じて軟化し、崩れる。大量に存在する凝縮物質のうち、もっとも厳しいのは水であり、\textbf{海が自壊しない}という条件から
+\begin{equation}
+u_0\gtrsim2.7\times10^{10}\ \mathrm{J/m^3}
+\end{equation}
+を得る。本稿の概算はこの下限値で行う。
+
+この値で、1~kg、長さ 1~m の鋼の剣を強化する場のエネルギーは、静的な射程 $1/\mS$ が 1~cm のとき、$k=1.2$ で 0.85~MJ、$k=1.5$ で 5.3~MJ、3~cm なら $k=1.5$ で約 22~MJ になる。術者が 1 日に使える場のエネルギーを、グリコーゲンの貯蔵（約 8~MJ）と変換効率 50\% から約 4~MJ とすると、射程は 1~cm 前後でなければならない。付与は触れて行うものになる。以下では $1/\mS=1$~cm、$1/\mA=2.5$~cm とする。
+
+表\ref{tab:materials}に物質ごとの応答を示す。水や空気は扱いやすく、金属は難しい。銀は鉄の約半分のコストで強化でき、面心立方でもあるため、強化に適した材料になる。
+
+\begin{table}[htbp]\centering\small
+\caption{結合エネルギー（1 粒子あたりの凝集エネルギーの概数で代用\cite{Kittel}）と、同じ割合だけ強化するための場のコスト}\label{tab:materials}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+ & 窒素 & 水 & 銀 & 銅 & 鉄 & ダイヤモンド & タングステン\\ \midrule
+$\Eb$ [eV] & 0.07 & 0.53 & 2.95 & 3.49 & 4.28 & 7.37 & 8.90\\
+応答（鉄を 1） & 59 & 8.1 & 1.5 & 1.2 & 1 & 0.58 & 0.48\\
+コスト（鉄を 1） & 0.0003 & 0.015 & 0.48 & 0.66 & 1 & 3.0 & 4.3\\ \bottomrule
+\end{tabular}\end{table}
+
+\subsection{普通の物質は弱める場しか作れない}\label{sec:sign}
+
+谷の底から測ったエネルギー密度 $W$ をもつ物質は、式(\ref{eq:pure})から $f\supset k\,W$ をもつ。場への反作用は $-\partial f/\partial\phi\propto-W\le0$ なので、熱振動でも、欠陥やひずみに蓄えたエネルギーでも、物質は必ず $\phi$ を負に押す。結合を強める静的な場を作るには、場と 1 次で結びつく秩序をもつ特別な物質が必要になる。術者は強める場を作れるので、この物質（以下、\textbf{魔導結晶}）の存在を仮定し、術者の魔導器官もこれを含むと考える。この帰結は\ref{sec:stone}節で使う。
+
+\subsection{直接の弱体化の限界}\label{sec:runaway}
+
+式(\ref{eq:V})から、反対称成分の実効質量は小振幅で $\meff^2=\mA^2+2\mS^2c\,\phi$ となる。術者が $\phi$ を直接負に押して $\meff^2\le0$ になると、反対称成分は不安定になる。振幅を 1 つに縮めた計算では、狭い領域なら安定に見える。しかし 3 成分の場では、従属する電場型の成分が $1/\meff^2$ に比例するため、狭い領域でも不安定になり、しかも成長率が計算格子に依存して一つに定まらない。これは有効理論の適用限界を意味する。海でこの不安定が起きない条件から、$u_0$ が下限の 1.2 倍のとき $c/w\lesssim0.5\eV^{-1}$ であり、この値を用いると、直接弱められるのは $w|\phi|\simeq0.16\eV$ までとなる。先に反対称成分を満たし、$\phi=-c\,a^2$ に従わせれば、この限界は現れない。「強い弱体化は手順を誤ると暴発する」という描写に対応づけられるが、限界の先で何が起こるかは、この理論では計算できない。
+
+\section{魔力弾と障壁の数値計算}\label{sec:numerics}
+
+\subsection{方程式と方法}
+
+反対称成分は、磁場型の 3 成分 $\bm b$ と、それに従属する電場型の 3 成分 $\bm e$ からなる。式(\ref{eq:V})の $a^2$ を $X=b^2-e^2$ に置き換え、$\bm b$ の共役運動量を $\bm\Pi$、$V$ の $\phi$ を固定した微分から $U=2\,\partial V/\partial X$ とすると、
+\begin{equation}
+\dot{\bm b}=\bm\Pi-\nabla\times\bm e,\qquad
+\dot{\bm\Pi}=\nabla(\nabla\cdot\bm b)-U\bm b,\qquad
+U\,\bm e=-\nabla\times\bm\Pi
+\end{equation}
+および $\ddot\phi=\nabla^2\phi-\mS^2(\phi+cX)$ を得る。$\bm e$ は各点で代数的に解く。空間は 2 次の中心差分、時間は 4 次の Runge--Kutta 法で積分し、格子間隔 0.45--0.65、格子点 $60^3$--$80^3$、時間刻み 0.12--0.18（いずれも $1/\mA$ 単位）とした。高波数を抑える小さな数値散逸を加え、外側に吸収層を置いた。初期条件はガウス型の塊で、必要に応じて約 25\% の変形と 8\% の凹凸を加えた。
+
+自己相互作用するベクトル場は、発展の途中で方程式が破綻しうることが知られている\cite{Clough,Mou,Coates}。磁場型の一様な背景 $b$ の上の横波のうち、背景に平行な偏りをもつものは、背景の時間変化が遅いとみなし、$\mA=F=1$、$c=0$ として
+\begin{equation}
+\omega^2=(U+k^2)\,\frac{1+(2p-1)b^2}{1+b^2},\qquad U=(1+b^2)^{p-1}
+\label{eq:hyper}
+\end{equation}
+に従う。$p<\tfrac12$ では強い場で $\omega^2<0$ となり、短波長ほど速く成長する。したがって $p\ge\tfrac12$ が必要である。境界の $p=\tfrac12$ は Born--Infeld 電磁気学\cite{BI} に似た形になる。振動または回転する背景での成長率も数値的に調べ、$p=0.55$--$0.93$ では短波長の異常な成長は見られなかった。
+
+\subsection{塊の安定性}
+
+図\ref{fig:lumps}に塊のエネルギーの時間変化を示す。$\bm b$ の向きが回転する塊は、変形と凹凸を加えても、$t\simeq140$--150（約 12~ns）まで約 9 割以上のエネルギーを保った。一方、$\bm b$ が直線上で振動する大振幅の塊は、$\bm b$ がゼロに近づく位相で $\bm e$ が大きくなり、場が急峻になって計算が破綻した。格子間隔と数値散逸を変えても、この違いは変わらなかった。$p=0.93$ では、中心振幅が $F$ の約 6--8 倍以上でないと塊は広がって消えた。ベクトル場の低エネルギー有効理論の 3 次元計算では、直線偏りのオシロンも長く残ると報告されており\cite{Zhang}、本稿の破綻は、大振幅でこの型のポテンシャルを用いた場合の結果である。
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.80\textwidth]{lumps.pdf}
+\caption{3 次元計算での塊のエネルギー。回転する塊は、振幅が十分に大きければ残る。直線振動の塊は、×印の頃に計算が破綻した（縦の位置に意味はない）。}\label{fig:lumps}\end{figure}
+
+目で追える魔力弾が 1~s 飛ぶには、$1/\mA$ を単位として約 $10^{10}$ の寿命が必要で、直接は計算できない。同じ形のポテンシャルをもつスカラー場の研究\cite{Olle}では、$p\to1$ で寿命が指数関数的に延び、$p=0.95$ で $10^{14}/m$ 程度に達すると報告されている。同論文の近似式の係数をこの値に合わせて外挿すると、$p\gtrsim0.93$ が必要になる。このとき塊の半径は $\sqrt{2/(1-p)}/\mA\simeq13$~cm で、振幅の半値幅は約 22~cm になる。
+
+回転する塊が運ぶ静的な対称成分は、もっとも単純な変換 $M_{(ij)}\propto M_{[ik]}M_{[kj]}$ では異方的になる。回転面の法線と結合のなす角を $\vartheta$ とすると
+\begin{equation}
+k(\vartheta)=1-\tfrac12C\,b^2(1+\cos^2\vartheta),\qquad C>0
+\end{equation}
+であり、回転面に垂直な結合が面内の 2 倍弱まる。物は回転面に沿って割れやすくなる。
+
+\subsection{障壁}
+
+$\phi>0$（強める場）は $\meff$ を増やすので、塊にとってエネルギーの壁になる。振幅 2 つに縮めた軸対称の計算で、動く塊を静的な場の壁（幅約 $1/\mA$）にぶつけ、反射に必要な強さを求めた（図\ref{fig:barrier}）。低速では
+\begin{equation}
+c\,\phi\simeq0.47\,(\gamma-1)
+\end{equation}
+とまとめられる。3 成分の計算でも、静止した回転する塊が、強める壁から離れ、弱める壁へ引き寄せられることを確認した。
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.58\textwidth]{barrier.pdf}
+\caption{塊の反射に必要な壁の強さ（$p=0.5$、$cF=0.1$、$\mS=2.5\mA$）。速度の単位は光速。}\label{fig:barrier}\end{figure}
+
+目で追える塊は質量も運動エネルギーもごく小さいので、わずかな場で弾かれる。$w\phi=1$~meV の壁は 1~m$^2$ あたり約 30~J で張れ、光速の約 5\% までの塊を弾く。この壁は石や矢には効かない。物体を止めるには、空気を固めた壁（\ref{sec:elements}節）が必要で、1~m$^2$ あたり約 2.5~MJ かかる。安価な\textbf{魔法障壁}と高価な\textbf{物理障壁}の区別は、ここから生じる。
+
+\subsection{空気による減衰とスピン結合の上限}\label{sec:air}
+
+反対称成分は電子スピンに作用するので、磁性をもつ酸素分子に吸収される。塊の回転の周波数（約 1.9~GHz）での吸収は、同じ周波数の電波が乾燥空気で失うエネルギーから較正できる。ITU-R P.676\cite{ITU} の酸素の Debye 項から約 0.0066~dB/km とすると、塊の寿命は振幅によらず
+\begin{equation}
+\tau_{\rm air}\simeq44\ \mu\mathrm{s}\times\left(\frac{10^{-2}}{\ws/w}\right)^2
+\end{equation}
+となる。目で追える魔力弾が空気中を約 1~s 飛べるためには $\ws/w\lesssim7\times10^{-5}$ でなければならない。以下ではこの上限の値を採用する。
+
+\subsection{着弾}
+
+標的の物質は熱振動によって周囲に $\phi<0$ を作る（\ref{sec:sign}節）ので、標的の中では $\meff$ が真空より小さい。塊は引き寄せられて崩れ、反対称成分の波になる。標的が動かなければ波の周波数は保たれ、真空のカットオフより低いままなので、外へ出られない。半径 $6/\mA$（15~cm）の球に当てた計算では、約 20~ns まで、エネルギーの約 4 割が標的の中にとどまった（図\ref{fig:target}）。
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.66\textwidth]{target.pdf}
+\caption{球形の標的に当てた塊のエネルギー（$p=0.7$、標的内で $\meff^2$ を約 0.31 下げた場合）。計算した範囲で吸収されたのは約 2\% である。}\label{fig:target}\end{figure}
+
+水や体の中では、乱れた波によって $\phi$ が振動し、分子の並び替えが追いつかずに熱が出る。水の構造緩和時間を 5~ps、配置の比熱を 40~J/(mol\,K) とすると、吸収は 0.1--数~$\mu$s で進む。100~kJ の塊では、半径 15~cm の範囲の温度上昇は約 0.7~K にすぎないが、圧力が逃げるより速く熱が入るため、約 0.6~MPa の圧力波が生じる。鉄は磁化を通じて速く吸収するので、鉄の鎧は急に加熱されて割れやすい。魔力弾は爆弾ではなく、標的の内部に圧力を起こすものになる。
+
+\section{描写との対応}\label{sec:depictions}
+
+\subsection{火と氷}
+
+式(\ref{eq:scaling})から、火と氷は 2 通りの方法で作れる。第一は熱を動かす方法である。急に強化すると温度が $\sqrt k$ 倍になり、解除すると $1/\sqrt k$ 倍になるので、放熱と吸熱を挟んで繰り返せばヒートポンプになる。$k$ の比の平方根を $q$ とすると、古典近似で
+\begin{equation}
+Q_c=C_v\left(T_c-\frac{T_h}{q}\right),\qquad \mathrm{COP}=\frac{1}{q-1}
+\label{eq:cop}
+\end{equation}
+である。$T_c$、$T_h$ は低温側と高温側の温度、$C_v$ は作業物質の熱容量で、動作には $q>T_h/T_c$ が必要である。氷魔法には必ず排熱の行き先がある。第二は閾値を動かす方法で、水の結合を約 7\% 強めれば融点が 20~℃ に達し、燃料の結合を約半分に弱めれば常温で着火の条件に達する。燃焼は熱を出して自ら進むが、凍結は熱を出して自ら止まる。\textbf{火は易しく、氷は難しい}。
+
+\subsection{風と雷}\label{sec:elements}
+
+気体の分子はほとんど結合していないので、空気を直接押すことはできない。送風は、固体を脈動させる共鳴器（杖や扇）で行う。一方、分子間の引力を $k\simeq300/63\simeq4.8$ 倍にすると、窒素は常温で固体になる。必要な窒素の分圧は約 59~kPa で、大気中の約 79~kPa で足りる。長さ 10~cm の刃の場は約 4~kJ である。\ref{sec:stability}節の安定条件を小さな物体に当てはめると、固めた空気の厚みは約 1.7~mm 以下に限られ、\textbf{塊ではなく刃になる}。ただし術者から約 1~cm 以内でしか保てず、飛ぶ刃は、回転面に沿って物を割る魔力の塊と読み替える。
+
+空気のイオン化エネルギー（12--16~eV）は、中級の術に相当する 0.3~eV の場では約 2\% しか変わらないので、空気を直接イオン化することは難しい。雷は、反対称成分で鉄芯の磁化を振動させ、コイルで発電して作る。
+
+\subsection{魔石}\label{sec:stone}
+
+魔石は 2 種類に分かれる。\textbf{電池型}は、欠陥にエネルギーを蓄えた結晶で、弱める場だけを伴う。放射線で傷ついた黒鉛には 2.7~MJ/kg に達する例が知られている\cite{Mittal}。\textbf{磁石型}は、秩序変数 $P$ をもつ魔導結晶で、場を減らさずに保つ。平均場近似で、$y=\phi/\phi_s$、$S(P)$ を 1 サイトあたりの配置エントロピーとして
+\begin{align}
+f={}&-\tfrac12n\kB T_{\rm sr}P^2-n\kB T\,S(P)+u_s(y^2-2yP)-2u_s\frac{\phi_m}{\phi_s}P\nonumber\\
+&+\tfrac32n_a\kB T\ln\!\left[1+\frac{w(\phi+\phi_m)}{\Eb}\right]
+\label{eq:stone}
+\end{align}
+と置く。$\phi_s$ は飽和した場、$u_s$ はそのエネルギー密度、$\phi_m$ は手本となる別の魔石の場、$n$ と $n_a$ は秩序をもつサイトと原子の密度である。最後の項は熱振動によるもので、弱める向きをつねに有利にする。
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.98\textwidth]{stone.pdf}
+\caption{磁石型の魔石。(a) 自由エネルギー。右側の極小（強める向き）は準安定である。(b) 転移温度より上から冷やして強める向きにするために必要な手本の強さ（$n=10^{28}$~m$^{-3}$）。破線より下なら、同じ強さの魔石を手本にして写せる。}\label{fig:stone}\end{figure}
+
+転移温度より上から手本なしで冷やすと、必ず弱める魔石になる（図\ref{fig:stone}）。強める向きに写すには、弱い魔石では自分より強い手本が要り、強い魔石では同じ強さの手本で足りる。ただし強すぎる魔石は寿命が短く、$T_c=600$~K の例では、写せて長持ちするのは $w\phi_s\simeq0.07$--0.1~eV の狭い範囲だった。短距離の相互作用が秩序を妨げない場合、$u_s\le\tfrac12n\kB T_c$ から場の強さには上限があり、上の $n$ と $T_c$ で約 0.17~eV となる。鉄の強化に直すと約 4\% であり、\textbf{魔石だけで金属を大きく強化することはできない}。
+
+魔導器官が魔導結晶を含むなら、魔石は器官をもつ生物の体内と、その遺骸が積もった地層から見つかることになる。
+
+\subsection{回復魔法}
+
+$k$ を変えた組織は、体温のままで温めた、あるいは冷やしたのと同じ状態になる。$k=0.92$（約 65~℃ 相当）で血液やたんぱく質が固まり、止血と接着ができる。$k=1.10$（約 8~℃ 相当）で神経の伝導が止まり、$k=1.08$（約 14~℃ 相当）で代謝は約 8 分の 1 になる。いずれも半径 1~cm なら 100~J 前後の場で足りる。一方、温度の効果による治癒の加速は、42~℃ 相当を上限とすると約 1.6 倍にとどまり、失われた組織は細胞分裂の速さでしか埋まらない。
+
+静的な場は、深さ $z$ の場所で $z$ より細かい模様を作れない。約 10~$\mu$m の細胞を個別に区別することはできないので、\textbf{魔力場はエネルギーと合図を渡せるが、設計図は渡せない}。正しい形の情報は体の側にあるはずであり、サンショウウオの肢の位置記憶\cite{Otsuki}はその現実の例である。弱い磁場が活性酸素を介してプラナリアの再生を変えるという報告\cite{VanHuizen,Kinsey}からは、反対称成分が再生の合図になる可能性も考えられる。大きな欠損の再生の機構は、未解決として残す。
+
+表\ref{tab:verdict}に、主な描写の判定をまとめる。
+
+\begin{table}[htbp]\centering\small
+\caption{主な描写の判定}\label{tab:verdict}
+\begin{tabularx}{\textwidth}{@{}p{0.17\textwidth}p{0.33\textwidth}Y@{}}
+\toprule 判定 & 描写 & 理由\\ \midrule
+説明できる & 付与は触れて行う、魔法障壁、火と氷、止血と鎮痛、魔石、金属鎧が魔法に弱い & 射程、純粋変調、スピン結合、磁石型の結晶\\
+読み替える & 飛ぶ風の刃 & 空気の刃ではなく、回転する魔力の塊\\
+ & 爆発する魔力弾 & 鉄粉などの吸収体が要る\\
+ & 永続する強化剣 & 魔石では数\%まで。大きな強化は術者が触れている間だけ\\
+説明できない & 淡く青白い強化の光 & 赤熱では色が合わない。放電には電場の源が要る\\
+ & 数秒で生える手足 & 細胞分裂と材料の供給に反する\\
+ & 長時間の自由な飛行 & 術者の出力では足りない\\ \bottomrule
+\end{tabularx}\end{table}
+
+\section{文明の推論}\label{sec:civilization}
+
+この節の推論は、物理だけでは一つに決まらない。以下はすべて仮説である。
+
+\subsection{制約}
+
+術者の出力は約 1~kW、1 日に約 4~MJ で、肉体労働者約 2 人分の仕事に相当する。100 万人の術者がいても平均約 46~MW にすぎず、\textbf{術者は動力源にならない}。魔法は自由エネルギーを生まないので、エネルギーの源は現実と同じである。魔法の価値は、熱を加えずに物の性質を変えられることにある。
+
+電磁石による機械化は成り立たない。採用した $\ws$ では、飽和した鉄が作る反対称成分は約 2~meV で、そこから生じる対称成分が水の沸点を変える幅は約 1~mK である。
+
+\subsection{産業化の起点}
+
+弱める魔石は、魔導結晶を加熱して冷ますだけでできる（\ref{sec:stone}節）。その場に水系の作業液を出し入れすれば、式(\ref{eq:cop})のヒートポンプが、水車や蒸気機関の動力だけで動く。$w\phi=-0.08\eV$（$k=0.85$）の魔石で 5~℃ から 25~℃ へ熱を汲み上げる場合、理想的な COP は約 12（Carnot 限界は約 14）、作業液 1~L が 1 周期に運ぶ熱は約 14~kJ である。磁石を使う磁気冷凍に似たこの機械が、\textbf{術者から切り離された魔法}を初めて産業にする。
+
+個人の術は魔導器官が無意識に制御するので、理論への需要は小さい。装置を設計するには場の計算が必要になり、ここで初めて数学的な理論が求められる。魔石の配置、すなわち魔法陣は、境界条件から場を求める問題を物理的に解くので、専用のアナログ計算機としても使える。場の中の金属の抵抗変化で結果を読み、魔石の分極で記憶すれば、微小な魔法陣を用いた\textbf{デジタル・アナログ混合計算機}へ発展しうる。
+
+\subsection{発展の順序と文明像}
+
+段階は、(1) 術者の手仕事、(2) 魔石と魔法陣、(3) 魔石と動力、(4) 冷凍、暖房、食品、化学、医療の魔導化、(5) 計算と精密加工、(6) 電力から直接に場を作る共鳴炉、の順と推論される。共鳴炉には大電力のマイクロ波、磁性結晶、強化した壁が必要なので、電子工学が十分に進んだ後になる。水や有機物は金属より応答が大きいので、\textbf{軽工業が重工業より先に変わる}。
+
+到達する文明は、エネルギーの源では現実と同じだが、室温に近い熱の利用と、低温での物質の加工では現実より進みやすい。強める場の供給は術者に頼るので、術者は動力ではなく、強める魔石の作り手、および加工工程の専門職として残る。魔導結晶は生物に由来すると考えられるので、その採取、養殖、化石層の採掘が重要な産業になる。軍事では、障壁が魔力弾を防ぎ、火器を防げないので、術者が戦場の主役である時代は、火器が普及する前に限られると推論される。
+
+\subsection{停滞する場合}
+
+魔導結晶が希少で合成もできない場合、あるいは転移温度が室温に近く分極が保てない場合には、装置は蓄積せず、術者の手仕事の社会が続く。よく描かれる停滞した中世風の世界は、\textbf{同じ理論で物質の条件が異なる場合}として説明できる。
+
+\section{議論}\label{sec:discussion}
+
+\subsection{選んだものと、導かれたもの}
+
+描写や安定条件に合わせて選んだものを表\ref{tab:chosen}に示す。
+
+\begin{table}[H]\centering\small
+\caption{描写や安定条件に合わせて選んだ値と仮定。これらは対応する描写の説明にはならない。}\label{tab:chosen}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}Y@{}}
+\toprule 選んだもの & 理由\\ \midrule
+純粋変調、応答 $\propto1/\Eb$ & もっとも単純な形\\
+$u_0=2.7\times10^{10}$ J/m$^3$ & 海が自壊しない下限\\
+静的な射程 約 1~cm & 剣の強化が術者の 1 日分に収まる\\
+$p\simeq0.93$、$\mS/\mA=2.5$ & 魔力弾が約 1~s 残り、静的な場を運ぶ\\
+$wF\lesssim0.03$~eV & 100~kJ の魔力弾を作れる\\
+$\ws/w\simeq7\times10^{-5}$ & 魔力弾が空気中を約 1~s 飛べる\\
+$c/w=0.5$~eV$^{-1}$ & 海で反対称成分が湧き出さない上限付近\\
+魔導結晶の存在と $n$、$T_c$ & 強める術と魔石の描写\\ \bottomrule
+\end{tabularx}\end{table}
+
+一方、強化した鋼の低温脆性、銀の適性、固めた空気が薄くなること、魔法障壁と物理障壁の価格差、普通の物質が弱める場しか作れないこと、魔力弾が回転すること、軽工業が先に変わることは、これらの描写を狙って仮定を置いたわけではなく、導かれた結果である。
+
+\subsection{頑健さ}
+
+$u_0$ を下限の 3 倍、10 倍にすると、剣全体を 1.2 倍に強化する場は 0.85~MJ からそれぞれ 2.5、8.5~MJ に増え、魔石の強さの上限は約 0.6 倍、0.3 倍になる。相似則、材料の相対的な得意不得意、障壁の区別、術者が動力源にならないことは変わらない。魔石のヒートポンプは、段を重ねれば成り立つ。液体窒素や液体酸素が約 4~mm より大きな塊で不安定になるという予言は、$u_0$ が下限の約 7 倍を超えると失われる。
+
+\subsection{棄却した仮説}
+
+理論の構成の過程で、当初の仮説のいくつかを棄却した。結論に合わせて定数を選ぶ誤りも含まれるので、表\ref{tab:rejected}に記録しておく。
+
+\begin{table}[H]\centering\small
+\caption{棄却した主な仮説}\label{tab:rejected}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.45\textwidth}Y@{}}
+\toprule 仮説 & 棄却した理由\\ \midrule
+$\kappa M_{\mu\nu}T^{\mu\nu}$ が主な結合である & 等価原理に従う第二の重力になる\\
+宇宙から降るマナがエネルギー源である & 代謝で足り、近接作用の理論に不要\\
+魔力場が氷魔法の熱を吸う & ヒートポンプで説明でき、仮定が不要\\
+狭い領域なら強く弱めても安全である & 3 成分の場では狭くても不安定\\
+電磁石が産業化の起点である（$\ws/w\simeq10^{-2}$） & 魔力弾が空気中で約 44~$\mu$s しか残らない。文明に合わせて定数を選んでいた\\
+魔力弾は着弾して爆発する & 水や体では吸収が広い範囲に及び、温度がほとんど上がらない\\ \bottomrule
+\end{tabularx}\end{table}
+
+\subsection{限界}
+
+\begin{itemize}
+\item 塊の寿命は約 12~ns まで、標的への閉じ込めは約 20~ns までしか直接計算していない。1~s の寿命は、スカラー場の研究からの外挿である。
+\item 対称成分のスピン 2 の部分と、相互作用を含めた全体の健全性は調べていない。障壁の反射条件は、振幅 2 つに縮めた計算による。
+\item $p$ が 1 に近い理由と、純粋変調が成り立つ理由は説明できない。
+\item 物質の応答は、1 粒子あたりの凝集エネルギーと古典統計による概算で、水や生体の複雑さを含まない。魔石の寿命は界面エネルギーの仮定に強く依存する。
+\item 入力とした描写の選び方は、著者の印象による。
+\item この理論が予言する強い結合は現実の実験とは両立しないと考えられ、あくまで架空の世界の法則である。
+\end{itemize}
+
+\section{結論}
+
+一般的なファンタジーの魔法は、「結合の深さを変える場」という一つの仮定を中心に、かなりの範囲を統一して記述できる。強化と冷却、軟化と加熱が等価になる相似則が、土、火、氷、風、回復の術を結びつける。非線形場の計算からは、回転する魔力弾と、それを弾く障壁が得られた。目で追える魔力弾が存在するという描写は、スピン結合を弱く制限し、魔法の機械化の道筋を電磁石から魔石へ移す。
+
+この世界の文明は、魔法が万能だから停滞するのでも、万能だから飛躍するのでもない。魔法は動力にならず、物質の性質を変える手段として働く。\textbf{文明が発展するか停滞するかは、場を保つ結晶を十分に得られるかどうかで分かれる}。今後の課題は、スピン 2 の成分を含む安定性の解析、塊の長い寿命の直接の検証、魔導結晶の微視的な模型の構築である。
+
+\section*{生成AIの利用および著者の貢献について}
+本稿の問題設定、魔力を物理場として扱う基本構想、ベクトル場からテンソル場への拡張の着想、魔導器官の進化論的仮説、魔法の規則性に基づく文明論的構想、および魔法陣を用いたアナログ計算機とデジタル・アナログ混合計算機の構想は、著者が提案した。また著者は、理論を整理する過程で、物性の変化が魔力場の近接作用によることを基本原理として明確にし、古典的な魔力場と、その量子的な励起であるマナの役割を区別した。
+
+これらの着想に基づく具体的な物理模型の構築、数学的定式化、および理論の発展は、著者と生成AIである ChatGPT（OpenAI）および Claude（Anthropic, Claude Opus 5.6）との対話を通じて行った。数値計算コードの作成と実行、文献の検索、作図、および原稿の執筆には、生成AIを全面的に用いた。
+
+入力とする描写と前提の選択、研究方針の決定、各段階での仮説の採否は著者が行った。生成AIは内容に責任を負えないため、著者には含めない\cite{COPE,arXivAI}。式、数値計算、引用文献について、著者による独立した検証はまだ完了していない。
+
+\section*{補足資料}
+本文の概算値を再計算するスクリプト、数値計算のソースコード、図の元データを、補足資料として添付する。
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\bibitem{FP} M. Fierz and W. Pauli, Proc. R. Soc. Lond. A \textbf{173}, 211 (1939).
+\bibitem{KR} M. Kalb and P. Ramond, Phys. Rev. D \textbf{9}, 2273 (1974).
+\bibitem{Onsager} L. Onsager, Phys. Rev. \textbf{37}, 405 (1931); \textbf{38}, 2265 (1931).
+\bibitem{E1921} ASTM E1921, \textit{Standard Test Method for Determination of Reference Temperature, $T_0$, for Ferritic Steels in the Transition Range}.
+\bibitem{BS7910} BS 7910, \textit{Guide to methods for assessing the acceptability of flaws in metallic structures}.
+\bibitem{Kittel} C. Kittel, \textit{Introduction to Solid State Physics}, 8th ed. (Wiley, 2005).
+\bibitem{Clough} K. Clough, T. Helfer, H. Witek, and E. Berti, Phys. Rev. Lett. \textbf{129}, 151102 (2022).
+\bibitem{Mou} Z.-G. Mou and H.-Y. Zhang, arXiv:2204.11324 (2022).
+\bibitem{Coates} A. Coates and F. M. Ramazano{\latinfont ğ}lu, Phys. Rev. Lett. \textbf{129}, 151103 (2022).
+\bibitem{BI} M. Born and L. Infeld, Proc. R. Soc. Lond. A \textbf{144}, 425 (1934).
+\bibitem{Zhang} H.-Y. Zhang, M. Jain, and M. A. Amin, Phys. Rev. D \textbf{105}, 096037 (2022).
+\bibitem{Olle} J. Oll\'e, O. Pujol\`as, and F. Rompineve, arXiv:2012.13409 (2020).
+\bibitem{ITU} Recommendation ITU-R P.676-13, \textit{Attenuation by atmospheric gases and related effects} (2022).
+\bibitem{Mittal} R. Mittal \textit{et al.}, arXiv:2008.04032 (2020).
+\bibitem{Otsuki} L. Otsuki \textit{et al.}, Nature \textbf{642}, 730 (2025).
+\bibitem{VanHuizen} A. V. Van Huizen \textit{et al.}, Sci. Adv. \textbf{5}, eaau7201 (2019).
+\bibitem{Kinsey} L. J. Kinsey, A. V. Van Huizen, and W. S. Beane, Front. Phys. \textbf{10}, 1086809 (2023).
+\bibitem{COPE} Committee on Publication Ethics, \textit{Authorship and AI tools}, COPE position statement (2023).
+\bibitem{arXivAI} arXiv, \textit{arXiv announces new policy on ChatGPT and similar tools} (2023).
+\end{thebibliography}
+
+\end{document}
