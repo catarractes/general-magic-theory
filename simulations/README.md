@@ -18,6 +18,22 @@ Python 3 と numpy、scipy、matplotlib が必要。このディレクトリで�
 | `growth_rate.py` | Growth rates on oscillating and rotating backgrounds | 振動・回転する背景での成長率 |
 | `mass_zero_crossing.py` | Growth rates when the effective mass crosses zero | 実効質量がゼロを切る場合の成長率 |
 
+## Second edition / 第2版
+
+| File | Contents | 内容 |
+|---|---|---|
+| `estimates_v2.py` | Recomputes the estimates in the text | 本文の概算値の再計算 |
+| `figures_v2.py` | Draws all figures (`python3 figures_v2.py en` for English labels) | 全図の作成（`en` を付けると英語版） |
+| `water_v1.py` | Boiling point of water in the theory of the first edition (Fig. 1) | 第1版の理論による水の沸点（図1） |
+| `lump_leak.py` | Leakage from a rotating lump in 3D (Fig. 2); needs PyTorch and a CUDA GPU, about an hour per run. `--test` is a quick check | 回転する塊からの漏れ、3次元（図2）。PyTorch と CUDA 対応の GPU が必要で、1通り約1時間。`--test` は動作確認 |
+| `ghost_count.py` | Counts degrees of freedom in uniform matter (Sec. 3.5) | 一様な物質中の自由度の数（3.5節） |
+
+`../data/lump_leak_results.json` is the output of `lump_leak.py`. The four runs with `NaN` (`c` = 0.0125, `p` <= 0.80) diverged with an early version of the solver and were not repeated. The current script runs only `c` = 0.
+`../data/lump_leak_results.json` は `lump_leak.py` の結果。`NaN` の4通り（`c` = 0.0125、`p` <= 0.80）は初期の解法で発散したもので、計算し直していない。今のスクリプトが計算するのは `c` = 0 だけである。
+
+The sections below belong to the first edition, as do the files listed above this section.
+この節より上と下の表は、第1版のもの。
+
 ## Field simulations / 場の数値計算
 
 Compile with `gcc -O3 -march=native -ffast-math -fopenmp X.c -lm -o X`.

@@ -1,0 +1,372 @@
+% Compile with pdfLaTeX or XeLaTeX
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{needspace,float,graphicx,booktabs,tabularx,array,caption,enumitem}
+\usepackage[hidelinks,pdfauthor={Stefanus Benedictus Catarractes},pdftitle={General Magic Theory, Second Edition}]{hyperref}
+\graphicspath{{../figures/en/}{figures/en/}}
+\linespread{1.06}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\eV}{\,\mathrm{eV}}
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\Eb}{E_{\mathrm b}}
+\newcommand{\ws}{w_{\mathrm s}}
+\newcommand{\mA}{m_{\mathrm A}}
+\newcommand{\mS}{m_{\mathrm S}}
+\newcommand{\meff}{m_{\mathrm{A,eff}}}
+
+\title{\textbf{General Magic Theory, Second Edition}\\[6pt]
+\large A Self-Criticism of the First Edition, and a Revision\\ with Quadratic Coupling and a Memory Field}
+\author{Stefanus Benedictus Catarractes}
+\date{26 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+This paper criticizes and revises the first edition of \emph{General Magic Theory}, released on 24 December 2026. The first edition modelled magic as a rank-two tensor field and assumed that the depth of a chemical bond changes in proportion to the field. Applied to water, that assumption makes a large amount of water weaken its own bonds and boil at a lower temperature than a small drop; with the constants the first edition adopted, a pot of water destroys itself before it boils. In addition, the spin-0 field on which most of the calculations relied has no healthy action, and the theory never said how the field knows where the bottom of a bond's potential well lies. We therefore add an observational input, that water untouched by magic boils and freezes as it does in reality whatever its amount, and replace the coupling by one quadratic in the field. It follows that (i) ordinary matter sources no field, (ii) the symmetric part always strengthens bonds and the antisymmetric part always weakens them, and (iii) the spin-0 field is unnecessary. We compute the leakage of waves from a magic bolt directly in three dimensions and find that, for $p=0.93$, a bolt lasts about 9~s in vacuum, without relying on results for scalar fields. We also give the field a history variable that remembers the state of matter, and treat healing, curses, and blessings within one framework. The memory cannot resolve details finer than about 100~nm, and regrowing a limb requires a weak field maintained for more than ten days. The inferences about civilization change as well: the turning point of industrialization is likely to be the synthesis of good thaumic crystals, not a source of power. This is a thought experiment about fictional laws of nature, not a claim that magic exists.
+\end{abstract}
+
+\section{A criticism of the first edition}\label{sec:critique}
+
+We examine the first edition~\cite{GMT1} critically. The author of the first edition is the author of this paper.
+
+\subsection{A pot of water boils at a lower temperature than a drop}\label{sec:pot}
+
+The first edition assumed a field $\phi$ that multiplies the depth of a bond by $k=1+w\phi/\Eb$ and concluded that ordinary matter, through its thermal vibration, can source only bond-weakening fields. That conclusion applies to water itself. Water weakens its own bonds with the field it makes, and its boiling point falls. Because the field has a finite range, the effect depends on the amount of water.
+
+In uniform water the modulation $x=k-1$ satisfies
+\begin{equation}
+2u\,x+\frac{\tfrac32 n\kB T}{1+x}=0 ,
+\end{equation}
+where $u$ is the cost of the field and $n$ the number density of molecules. The first edition adopted the lower limit at which the oceans do not destroy themselves, $u=3n\kB T$ at 300~K, as the actual value. The solution is then $x=-1/2$: \textbf{in a large amount of water, the bonds are half as deep}. The limit is also proportional to temperature, so it is violated at 373~K. A pot of water destroys itself before it boils.
+
+Figure~\ref{fig:pot} shows the boiling point of a sphere of water when a small drop boils at 100~$^\circ$C. Even if the constant is raised by a factor of 1.2 to avoid destruction, water with a radius of 10~cm boils at about 3~$^\circ$C. In every work of fantasy we know of, soup cooks normally.
+
+\begin{figure}[H]\centering\includegraphics[width=0.74\textwidth]{pot.pdf}
+\caption{Boiling point of water in the theory of the first edition, if a small drop boils at 100~$^\circ$C. The labels give the cost of the field $u_0$ as a multiple of the value used in the first edition. The dashed line is the second edition, which does not depend on the amount. The range is 1~cm.}\label{fig:pot}\end{figure}
+
+\subsection{The leading field had no action}
+
+Most of the calculations in the first edition concerned the spin-0 amplitude $\phi$. When spin 2 and spin 0 are placed in a single symmetric tensor, however, the additional spin-0 mode carries negative energy; it is a ghost~\cite{BD}. The Fierz--Pauli form~\cite{FP}, which the first edition named as a candidate action, is designed precisely to remove $\phi$. We had cited, as a candidate action for the leading field, an action that removes it.
+
+\subsection{Who knows where the bottom of the well is?}
+
+The first edition measured energy from the bottom of a bond's potential well. It did not say which well a separated atom belongs to, nor what happens when a chemical reaction changes the well. For a theory founded on local action, this is a defect.
+
+\subsection{The lifetime was borrowed}
+
+The claim that a magic bolt lasts 1~s was an extrapolation from a study of scalar fields~\cite{Olle}. A magic bolt is a rotating, vector-like field, and nothing guarantees that it lives as long.
+
+\Needspace{18\baselineskip}
+\subsection{Verdict}
+
+Table~\ref{tab:verdict1} gives our verdict on the main claims of the first edition.
+
+\begin{table}[H]\centering\small
+\caption{Verdict on the claims of the first edition.}\label{tab:verdict1}
+\begin{tabularx}{\textwidth}{@{}L{0.47\textwidth}lY@{}}
+\toprule Claim in the first edition & Verdict & In the second edition\\ \midrule
+Strengthening is equivalent to lowering $T$ to $T/k$ & Kept & Independent of the form of the coupling\\
+A magic bolt is a rotating lump of field & Kept & Lifetime now computed directly\\
+Electromagnets cannot mechanize magic & Kept & Boiling point shifts by about $10^{-3}$~$^\circ$C\\
+The field cannot give cells a blueprint & Kept & The blueprint is in the memory field\\
+Light industry changes before heavy industry & Kept & Stones hardly affect metals\\ \addlinespace
+Modulation is proportional to the field & Withdrawn & Proportional to its square\\
+Ordinary matter sources only weakening fields & Withdrawn & It sources none\\
+Copying a strengthening stone needs a template & Withdrawn & No template needed\\
+A magic bolt is not a bomb & Withdrawn & Impact pressure is about 15 times higher\\
+Industry starts from stones and mechanical power & Changed & It turns on crystal synthesis\\ \bottomrule
+\end{tabularx}\end{table}
+
+\section{Method}\label{sec:method}
+
+As before, depictions are the input and civilization is the output. In view of the failures above, we now sort the basis of every value into four kinds.
+
+\begin{description}[leftmargin=7em,labelwidth=6.4em,itemsep=0pt,topsep=2pt,parsep=0pt]
+\item[Observation] Read directly from the depictions.
+\item[Estimate] Set provisionally by the author because depictions are scarce.
+\item[Assumption] A form of the theory chosen to reproduce the observations.
+\item[Result] Derived from the other three.
+\end{description}
+
+To the depictions used in the first edition we add the entries of Table~\ref{tab:input}. The condition that \textbf{a world in which no magic is being used behaves like ours} was only implicit in the first edition, and it was never checked.
+
+During the revision we considered raising the cost of the field to 10 times its value in the first edition, which reduces the shift in the boiling point to 12~$^\circ$C. That value had been picked from the range in which strengthening a whole sword fits within a caster's daily output. It was reverse-engineered from a desired result, and we rejected it.
+
+\begin{table}[H]\centering\small
+\caption{Inputs added in the second edition.}\label{tab:input}
+\begin{tabularx}{\textwidth}{@{}lYl@{}}
+\toprule Kind & Content & Determines\\ \midrule
+Observation & Without magic, water at 1~atm boils and freezes as in reality, whatever its amount & Form of the coupling\\
+Observation & A curse keeps eating away at the body after it is cast & Field borne by the body\\ \addlinespace
+Estimate & Treatment of a lost limb can begin within one week & $\tau_0\simeq4$ days\\
+Estimate & Scars up to two years old can be erased & $\tau_{\mathrm w}\simeq1.2$ years\\
+Estimate & Cursing a person takes a considerable price and time, though not days & $\kappa\simeq5\times10^2$ J/m$^3$\\
+Estimate & A plain magic bolt is about 9~cm wide & Range of about 4~mm\\
+Estimate & One person in 200 is a caster; common stones are affordable, good ones expensive & Civilization\\ \bottomrule
+\end{tabularx}\end{table}
+
+\section{The revised theory}\label{sec:theory}
+
+\subsection{Quadratic coupling}
+
+The magic field is a massive real rank-two tensor field $M_{\mu\nu}=S_{\mu\nu}+A_{\mu\nu}$, with $S$ symmetric and $A$ antisymmetric. We assume that it leaves the bottom of the well fixed and multiplies the depth of a bond along $\bm n$ by
+\begin{equation}
+k(\bm n)=1+\frac{g}{\Eb}\,\bm n\cdot M^2\bm n ,
+\label{eq:quad}
+\end{equation}
+where $g$ is a universal constant and $\Eb$ is the local depth of the well. Because the response is quadratic, matter exerts no force on the field at $M=0$. \textbf{Ordinary matter therefore sources no field}, and water without magic boils and freezes as it does in reality, whatever its amount. The symmetron in gravitational theory is a precedent for a quadratic coupling that removes the source where the field vanishes~\cite{Symmetron}.
+
+The problem of the water can also be solved by keeping the linear coupling and making it weaker. Magic then becomes weaker by the same factor.
+
+\subsection{The symmetry of the tensor fixes the sign}
+
+For the spatial components in the rest frame,
+\begin{equation}
+\bm n\cdot S^2\bm n=|S\bm n|^2\ge0,\qquad \bm n\cdot A^2\bm n=-|A\bm n|^2\le0 .
+\end{equation}
+\textbf{The symmetric part always strengthens bonds, and the antisymmetric part always weakens them.} What took two assumptions in the first edition (the coupling of $\phi$ and the sign of the conversion coefficient $c$) now follows from one formula. The spin-0 field is no longer needed; the remaining degrees of freedom are the five of spin 2 and the three of spin 1. Only here does it become clear why the field should be a rank-two tensor.
+
+\subsection{Stability}
+
+Let $\rho\,\varepsilon$ be the energy density of a field that changes the energy of each bond by $\varepsilon$, so that $\rho$ has the dimension of a number density. The two parts of the field have separate values $\rho_{\mathrm S}$ and $\rho_{\mathrm A}$, with $\rho_{\mathrm S}/\rho_{\mathrm A}=(\mS/\mA)^2$. Define the looseness of the bonds by $\bar Q\simeq\frac32\kB T/\Eb$. A weakening field does not arise spontaneously if
+\begin{equation}
+\rho_{\mathrm A}>n\,\bar Q .
+\end{equation}
+At the melting point $\bar Q$ is nearly the same for different substances: 0.055 for iron, 0.050 for copper, 0.054 for silver, 0.054 for tungsten, and 0.067 for water. The strictest condition comes from planetary cores. The iron there is close to its melting point, so we take the same $\bar Q$ and obtain $\rho_{\mathrm A}>7.6\times10^{27}$~m$^{-3}$ from the higher density. Below we use 1.2 times this limit, $\rho_{\mathrm A}=9.1\times10^{27}$~m$^{-3}$, and keep $\mS=2.5\,\mA$ from the first edition.
+
+The interiors of stars violate the condition and fill naturally with a weakening field. The growth stops once the bonds are gone, and the energy involved is negligible compared with the heat of the star, so stars survive.
+
+\subsection{The bottom of the well}
+
+We define the bottom of the well as \textbf{the first minimum reached by going downhill from the present arrangement of atoms}. This is what the theory of liquids calls an inherent structure~\cite{SW}. It depends only on the present arrangement, so no information about the past is required.
+
+\subsection{Counting degrees of freedom}
+
+Of the ten components of a massive spin-2 field, only five propagate. $S_{0i}$ and $S_{00}$ have no time derivatives, and $S_{00}$ appears only linearly in the action. It therefore acts as a Lagrange multiplier and imposes one constraint on the six components $S_{ij}$. If an interaction contains $S_{00}^2$, the constraint is lost and a sixth degree of freedom appears as a ghost~\cite{BD,dRGT}.
+
+In matter at rest, the $S^2$ of Eq.~(\ref{eq:quad}) does not contain $S_{00}^2$, but it does where streams of different velocities mix. We therefore replace, in the symmetric part,
+\begin{equation}
+S_{\mu\alpha}S^{\alpha}{}_{\nu}\ \longrightarrow\ S_{\mu\alpha}S^{\alpha}{}_{\nu}-S^{\alpha}{}_{\alpha}\,S_{\mu\nu} .
+\end{equation}
+The $S_{00}^2$ terms then cancel for contraction along any direction, and since $S^{\alpha}{}_{\alpha}=0$ in vacuum the original form is recovered there. We examined linear fluctuations in uniform matter in 400 random cases that included streaming matter. There were always five degrees of freedom, and none had negative energy. Without the replacement, mixed streams produced six.
+
+\section{Consequences for matter}\label{sec:matter}
+
+\subsection{Range and the cost of magic}
+
+The width of a magic bolt is proportional to $1/\mA$ (Sec.~\ref{sec:bolt}). A width of 9~cm gives $1/\mA\simeq1$~cm and a range of $1/\mS\simeq4$~mm for strengthening fields. With a caster's output of about 4~MJ per day, as in the first edition, we obtain Table~\ref{tab:cost}.
+
+\begin{table}[H]\centering\small
+\caption{Field energy needed for typical spells.}\label{tab:cost}
+\begin{tabular}{@{}lcl@{}}
+\toprule Spell & Energy & Verdict\\ \midrule
+Strengthen 10~cm of edge by 1.2 & 0.05 MJ & Dozens of times a day\\
+Strengthen 10~cm of edge by 1.5 & 0.13 MJ & About 30 times a day\\
+Strengthen a whole sword (1~kg, 1~m) by 1.2 & 2.6 MJ & A trump card, once a day\\
+Strengthen a whole sword by 1.5 & 6.5 MJ & Impossible\\
+Blade of solidified air (10~cm $\times$ 2~cm) & 44 kJ & About 90 times a day\\
+Shield of solidified air (20~cm across) & 0.7 MJ & About 5 times a day\\
+Physical barrier covering the body & 22 MJ/m$^2$ & Impossible\\ \bottomrule
+\end{tabular}\end{table}
+
+The cost is proportional to the degree of strengthening. It was proportional to its square in the first edition, so large effects are now relatively cheaper. The conclusion that strengthened steel becomes as brittle as cold steel, and that heating restores its ductility, is unchanged. Bonds that are weakened too far run away; for water the limit is about 70\% at 300~K and 65\% at 373~K.
+
+\subsection{Magic stones}
+
+Equation~(\ref{eq:quad}) is unchanged under $M\to-M$, so it makes no difference which sign a crystal chooses. \textbf{Magic stones therefore acquire a field naturally as they cool and crystallize, without a template.} Stones that hold the symmetric part strengthen bonds, and stones that hold the antisymmetric part weaken them. Both work where they are placed, without power and without a caster.
+
+They speed up or slow down reactions without changing the temperature, so their effect can be expressed as an equivalent temperature (Table~\ref{tab:stone}). Touching a good weakening stone causes an injury like a burn, although the stone is cold. The range is about 4~mm for strengthening stones and about 1~cm for weakening ones.
+
+\begin{table}[H]\centering\small
+\caption{Effect of magic stones. The transition temperature is taken as 600~K for common stones and 900~K for good ones.}\label{tab:stone}
+\begin{tabular}{@{}lcc@{}}
+\toprule & Common & Good\\ \midrule
+Water or food at 20~$^\circ$C touching a weakening stone & like 37~$^\circ$C & like about 110~$^\circ$C\\
+Boiling point of water in a weakening stone (1~atm) & 80~$^\circ$C & 10~$^\circ$C\\
+Food at 20~$^\circ$C touching a strengthening stone & like 17~$^\circ$C & like 9~$^\circ$C\\
+Effect on iron (weakening / strengthening) & 0.7\% / 0.1\% & 3\% / 0.5\%\\
+Temperature lift of one heat-pump stage & 8~$^\circ$C & 45~$^\circ$C\\ \bottomrule
+\end{tabular}\end{table}
+
+\section{Magic bolts}\label{sec:bolt}
+
+\subsection{Direct computation of the leakage}
+
+We use the equations of motion and the self-interaction of the antisymmetric part from the first edition, with the conversion coefficient set to $c=0$. For a rotating lump, $\bm b=f(r)(\cos\omega t,\sin\omega t,0)$, $b^2$ does not depend on time, so no waves of higher frequency are emitted at lowest order. Leakage appears at the next order through the electric-type components.
+
+We used a pseudo-spectral method with a grid spacing of 0.3 (in units of $1/\mA$) and up to $192^3$ points, and followed the evolution for a time of $400/\mA$. To prepare each lump, we twice evolved a trial state and extracted the part synchronous with the rotation. When the energy flow through an outer sphere is resolved in frequency, a sharp line appears at $3\omega$ (Fig.~\ref{fig:leak}a). The values measured in two time windows agreed to about 20\% for the smaller lump at $p=0.93$ and to within 2\% for the others.
+
+There are two exceptions to this description. The smaller lump at $p=0.87$ was computed with $c=0.0125$. At $p=0.80$, where we ran both values, $c=0.0125$ gave only about 30\% more leakage, so the conclusions below are unaffected. In addition, four runs with $c=0.0125$ and $p\le0.80$ diverged during preparation with an early version of the solver. We have not repeated them since correcting it.
+
+\begin{figure}[H]\centering\includegraphics[width=0.98\textwidth]{leak.pdf}
+\caption{Leakage from a rotating magic bolt. (a) Spectrum of the outgoing energy. The components near $\omega$ come from the tail of the lump and from oscillations of its shape. (b) Leakage in the $3\omega$ waves relative to the energy of the lump. Below the dashed line, a bolt lasts longer than 1~s in vacuum ($1/\mA=1$~cm). The circle at $p=0.87$ was computed with $c=0.0125$.}\label{fig:leak}\end{figure}
+
+The leakage falls steeply with $p$ (Fig.~\ref{fig:leak}b). At $p=0.93$ its ratio to the energy is $2.7\times10^{-12}\mA$ for a central amplitude of $10F$ and $6.0\times10^{-12}\mA$ for $18F$. Interpolating between them, we find that the energy takes about 9~s to fall to roughly one third. A lifetime of 1~s in vacuum requires $p\gtrsim0.90$. At $p=0.87$, a large lump with a lower frequency leaked about 100 times faster than a small one, so larger lumps do not necessarily live longer.
+
+These figures assume that the measured leakage continues; we did not follow a bolt for a second. The time simulated corresponds to about 14~ns. Most of the energy loss seen in the simulations comes from absorption at the edge of the domain and from the error of the time integration, and we separated the leakage from it by frequency. Shape oscillations of 0.3--2\% remain, and we have not established what becomes of them.
+
+\subsection{Air and impact}
+
+To last 1~s in air, the coupling $\ws$ to electron spin must satisfy $\ws^2/g\lesssim2\times10^{-8}\eV$, calibrated by the absorption of radio waves by oxygen~\cite{ITU}. Even at this upper limit, saturated iron produces a field of only about $2\times10^{-6}\eV$, which shifts the boiling point of water by about $10^{-3}$~$^\circ$C.
+
+Because the bolts are smaller, their effect on impact is more concentrated. If 40\% of the energy is trapped within a radius of 6~cm, a 10~kJ bolt produces about 1~$^\circ$C and 1~MPa, and a 100~kJ bolt about 10~$^\circ$C and 9~MPa. The trapped fraction is taken from the simulations of the first edition and has not been checked with the equations of the second.
+
+\section{The memory field}\label{sec:memory}
+
+\subsection{A history variable}
+
+Healing magic needs information about the correct form of the body. The first edition showed that the field cannot give cells a blueprint and left the regrowth of limbs unsolved. We now assume that the magic field has a \textbf{history variable} $H(\bm x,t)$, which remembers the state of the matter at each place. It moves with matter; where matter has been lost, it moves with the remaining body, to which it stays attached. Its interaction with matter is
+\begin{equation}
+U_{\mathrm{int}}=g\,(\bm n\cdot M^2\bm n)\,\bigl[\,Q_{\text{well}}(r)+\chi\,Q_{\text{mem}}(r,H)\,\bigr] ,
+\end{equation}
+where $Q_{\text{well}}$ is the looseness measured from the bottom of the well and $Q_{\text{mem}}$, between 0 and 1, is the mismatch between the present state and $H$. Freshly melted ice and freshly cast iron differ greatly from $H$, yet they do not destroy themselves in the absence of magic. This requires $\chi\lesssim0.06$, and we use $\chi=0.03$.
+
+Where there is matter, $H$ relearns the present state in a time $\tau_{\mathrm w}$; where there is none, it fades in a time $\tau_0$. Its spontaneous changes never increase the total free energy.
+
+\subsection{The resolution of memory}
+
+If $H$ learns from matter, matter must be pushed back slightly by $H$. Let $\kappa$ (in J/m$^3$) be the stiffness of this coupling. Heat then disturbs the memory of a region of size $\ell$ by $\langle\delta H^2\rangle=\kB T/(\kappa\ell^3)$. Finer memory must be stiffer, and it shifts the boiling point of water accordingly. A resolution of 3~nm with an error of 10\% would cost a shift of about 1~$^\circ$C. \textbf{The memory can therefore hold the arrangement of cells and tissues, but not that of atoms and molecules.} For the $\kappa$ determined below, the resolution is about 100~nm and the shift about $4\times10^{-5}$~$^\circ$C.
+
+\subsection{Healing}
+
+A strengthening field draws the body towards $H$, but it also draws $H$ towards the present body. If the field is too strong, the injured form is memorized before the wound has healed. \textbf{Strong healing magic erases the blueprint.} In a treatment lasting 12 days, the allowed amplitude is about one fiftieth of that of a mid-level spell (0.3~eV per bond).
+
+Casters cannot read the blueprint, because a pattern of size $\ell$ fades as $e^{-z/\ell}$ with depth $z$. They do not need to. If the caster applies a weak, uniform field, the cells feel the local $H$ directly. A field of this strength gives an energy of $3\kB T$ to a structure about 9~nm across, so a large protein complex can respond to it.
+
+Regrowing an arm takes about 12 days even if a 1~g bud doubles every day. This is longer than $\tau_0$, so the caster must sustain the memory throughout the treatment. Regrowth in seconds, as sometimes depicted, remains unexplained.
+
+\subsection{Curses and blessings}
+
+Casters cannot write fine patterns either. They can only drive the memory away from the present form with a weakening field, which erases it, or draw it towards the present form with a strengthening field, which imprints it. We interpret the first as a \textbf{curse} and the second as a \textbf{blessing}. A cursed body does not respond to healing magic.
+
+The energy $E$ needed to rewrite the memory of a volume $V$ in a time $t$ satisfies
+\begin{equation}
+E\,t=\Bigl(1+\frac{\rho_{\mathrm A}}{n\chi}\Bigr)\kappa V\tau_{\mathrm w} ,
+\end{equation}
+so haste is expensive (Fig.~\ref{fig:curse}). If a harmless modulation is limited to about 2\%, which is equivalent to a change of about 6~$^\circ$C in body temperature, and the casting takes 3 hours, then $\kappa\simeq5\times10^2$~J/m$^3$ and $E\simeq1.2$~MJ. Any faster, and the body fails before the memory does. A blessing uses a strengthening field, so $\rho_{\mathrm A}$ is replaced by $\rho_{\mathrm S}$ and the cost is about six times higher. At 3 hours it is about 7~MJ, more than one caster can supply. \textbf{A curse can be cast alone, but a blessing takes several people.}
+
+\begin{figure}[H]\centering\includegraphics[width=0.66\textwidth]{curse.pdf}
+\caption{Energy and time needed to curse one person.}\label{fig:curse}\end{figure}
+
+The observation that a curse keeps eating away at the body can be explained if a body with a magic organ always bears a weak strengthening field: the body is drawn little by little towards its broken blueprint. The memory relearns the present state in $\tau_{\mathrm w}$, so a victim who endures is free of the curse in about two years. Curses that last for generations are not explained.
+
+\subsection{Faith and priests}
+
+Healing magic is usually the work of priests. We treat this depiction without assuming the existence of a god. Divide the field applied by a caster into a quiet, constant part $S$ and fluctuations $N$ caused by the caster's own will. Both wear the memory down, but only $S$ guides the body. We therefore define the rate of access to the memory as
+\begin{equation}
+\eta=\frac{S}{S+N} .
+\end{equation}
+Prayer and contemplation reduce $N$. Daily practice is also imprinted in the caster's own $H$ and reduces $N$ over years. \textbf{What works is the practice, not the belief.} A character who can use healing magic without any faith is not an exception to the theory. Attack magic uses strong fields that rewrite the caster's own $H$, so it is hard to combine with healing.
+
+\Needspace{18\baselineskip}
+\section{Comparison with the depictions}\label{sec:depictions}
+
+Table~\ref{tab:depict} summarizes the verdicts of the second edition.
+
+\begin{table}[H]\centering\small
+\caption{Verdicts on the main depictions in the second edition.}\label{tab:depict}
+\begin{tabularx}{\textwidth}{@{}L{0.15\textwidth}L{0.45\textwidth}Y@{}}
+\toprule Verdict & Depiction & Reason\\ \midrule
+Explained & Enchanted edges, palm-sized magic bolts, stones that work where they are placed & Short range, quadratic coupling\\
+ & Healing by priests and by touch, curses that resist healing, lost limbs best treated early & Memory field\\ \addlinespace
+Reinterpreted & Strengthening a whole sword & A trump card limited to 1.2; normally only the edge\\
+ & Regrowing limbs & A treatment of more than ten days\\
+ & Physical barriers & No larger than a small shield\\ \addlinespace
+Not explained & Pale blue glow of enchantment, regrowth in seconds, sustained free flight & As in the first edition\\
+ & Physical barriers covering the body, curses lasting for generations & Output of a caster; $\tau_{\mathrm w}$\\ \bottomrule
+\end{tabularx}\end{table}
+
+\section{Inferences about civilization}\label{sec:civilization}
+
+Everything in this section is hypothesis.
+
+\subsection{Stones and villages}
+
+If one person in 200 is a caster, a village of 300 has one or two. Their output is about 0.2~W per head of population, so they are not a source of power. If a tenth of them are priests, there is one priest for every 2000 people. Even if regrowing a limb takes about 36 person-days of prayer, they can handle about four cases a year per 1000 people. Treatment must begin within a week, so centres of healing are spaced more closely than a week's walk, about 200~km.
+
+In a pot lined with common stones, water boils at 80~$^\circ$C and cooks as if it were at 100~$^\circ$C, and the heat needed falls by about a quarter. Fermentation proceeds even in winter. The society looks medieval, but its kitchens and hospitals are ahead of the rest.
+
+\subsection{Water wheels and the theory of heat}
+
+A 3~kW water wheel turning five stages of common stones can make about 2--3~t of ice a day, so refrigeration may precede the steam engine. Fermentation, boiling, and decay are all shifted by the same ratio $T/k$ on contact with a stone. Anyone with a thermometer may be led by this rule to an early discovery of absolute temperature.
+
+\subsection{Crystal synthesis and computers}
+
+The turning point comes when good crystals can be synthesized cheaply. Sterilization without fuel, distillation at room temperature, and single-stage refrigerators then spread together.
+
+The quadratic response also matters for computing. The fields of a magic circle add by superposition, and the response supplies a product:
+\begin{equation}
+k(a+b)-k(a-b)\propto4ab .
+\end{equation}
+\textbf{A magic circle is a multiply--accumulate unit as it stands.} Its precision is limited, which favours hybrid computers that leave control and memory to digital circuits. The revision of the theory thus strengthens the case for the computers proposed in the first edition.
+
+\subsection{Outcome}
+
+This civilization neither stagnates nor leaps ahead by magic. \textbf{We infer that it leads ours in food, medicine, heat, and computation, and keeps pace with it in iron and power.} If good crystals cannot be synthesized, a medieval-looking society persists for a long time. In war, casters are archers who are effective against armour. Even if a country mobilizes a fifth of them, they fire about as many shots as a corps of bowmen.
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Assumptions removed and added}
+
+The quadratic coupling makes the spin-0 field, the conversion coefficient $c$, its sign, and the template for strengthening stones unnecessary. In return we have added the history variable, its weight $\chi$, the field borne by the body, and the rate of access. The memory field explains many depictions, and it risks becoming a variable that explains anything. We have limited this freedom by fixing its resolution, the energy needed to write it, and the time in which it forgets, and by listing the depictions it fails to explain.
+
+The values of one week, two years, 3 hours, and 9~cm are estimates, however, and numbers that follow directly from them are not evidence. That the training of a priest takes years, for example, merely restates $\tau_{\mathrm w}$.
+
+\subsection{Alternatives considered and rejected}
+
+\begin{itemize}
+\item Keep the linear coupling and raise the cost of the field until the shift of water is below 1~$^\circ$C. This requires a factor of about 110, and strengthened swords disappear.
+\item Measure bonds from the most stable state. Explosives then destroy themselves spontaneously.
+\item Measure bonds from separated atoms. Matter then repels magic bolts, and they never hit their targets.
+\item Let $H$ remember the bottom of the well. $H$ cannot resolve single bonds, and freshly melted ice destroys itself.
+\item Treat the rate of access as an affinity between caster and memory. This does not fit the depiction that practice changes the caster.
+\end{itemize}
+
+\subsection{Limitations}
+
+\begin{itemize}
+\item We counted degrees of freedom only for linear fluctuations in uniform matter. A ghost-free form of the self-interaction where the symmetric and antisymmetric parts overlap has not been found, and the conclusion that barriers repel magic bolts depends on it.
+\item Massive spin-2 fields tend to become strongly coupled at short wavelengths. We have not determined how far down in wavelength the theory can be used.
+\item That iron in a planetary core is as loose as iron melting at 1~atm is an extension of an empirical rule.
+\item We have given neither explicit equations for the transport of $H$ nor a way for a short-range field to rewrite the memory of a whole body.
+\item We still cannot explain why $p$ is close to 1.
+\item The strong couplings of this theory are presumably incompatible with real experiments. These are the laws of a fictional world.
+\end{itemize}
+
+\section{Conclusion}
+
+The first edition failed on a pot of water. Requiring that a world without magic behave like ours changes the coupling to one quadratic in the field, and the symmetry of a rank-two tensor alone then yields both strengthening and weakening. Direct computation supports the claim that magic bolts last for seconds in vacuum. With the memory field, healing, curses, blessings, and the role of priests fall into a single framework.
+
+The revision showed that the ideas of the original conception (local action, a tensor field, and a field whose effect can normally be ignored) were all sound starting points. The errors entered while they were being turned into equations. We hope that no third edition will be needed, but we do not expect it.
+
+\section*{Use of generative AI and author contributions}
+In addition to the contributions stated in the first edition, the author proposed the following for the second: taking the boiling and freezing points of water as an observation; the condition that the effect of the field can normally be ignored; the history variable of the magic field and the explanation of healing, curses, and blessings through it; the rate of access, which treats faith as a process of practice; and the estimates in Table~\ref{tab:input}. The author also questioned whether constants were being chosen to suit desired results, which led to the rejection of the factor of 10.
+
+The mathematical formulation, including the quadratic coupling, the stability condition, the counting of degrees of freedom, the simulation codes, the figures, and the writing of the manuscript in Japanese and English relied extensively on Claude (Anthropic; Claude Opus 5.6), a generative AI. The first formula for an interaction containing the history variable came from ChatGPT (OpenAI) and was revised in dialogue. The simulations of magic bolts were run on the author's computer. Generative AI cannot take responsibility for the content and is therefore not listed as an author~\cite{COPE,arXivAI}. The author has not yet completed an independent verification of the equations, the simulations, and the references. The errors of the first edition, too, went unnoticed when it was written.
+
+\section*{Supplementary material}
+A script that recomputes the estimates, the source code of the simulations, and their output are released as supplementary material.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\bibitem{GMT1} S. B. Catarractes, \textit{General Magic Theory}, first edition (24 December 2026), \url{https://github.com/catarractes/general-magic-theory}.
+\bibitem{BD} D. G. Boulware and S. Deser, Phys. Rev. D \textbf{6}, 3368 (1972).
+\bibitem{FP} M. Fierz and W. Pauli, Proc. R. Soc. Lond. A \textbf{173}, 211 (1939).
+\bibitem{Olle} J. Oll\'e, O. Pujol\`as, and F. Rompineve, arXiv:2012.13409 (2020).
+\bibitem{Symmetron} K. Hinterbichler and J. Khoury, Phys. Rev. Lett. \textbf{104}, 231301 (2010).
+\bibitem{SW} F. H. Stillinger and T. A. Weber, Phys. Rev. A \textbf{25}, 978 (1982).
+\bibitem{dRGT} C. de Rham, G. Gabadadze, and A. J. Tolley, Phys. Rev. Lett. \textbf{106}, 231101 (2011).
+\bibitem{ITU} Recommendation ITU-R P.676-13, \textit{Attenuation by atmospheric gases and related effects} (2022).
+\bibitem{COPE} Committee on Publication Ethics, \textit{Authorship and AI tools}, COPE position statement (2023).
+\bibitem{arXivAI} arXiv, \textit{arXiv announces new policy on ChatGPT and similar tools} (2023).
+\end{thebibliography}
+
+\end{document}
